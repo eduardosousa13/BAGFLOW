@@ -1,0 +1,31 @@
+{
+  "name": "service4_constant_no_block",
+  "created_utc": "2026-12-15T15:32:19Z",
+  "app_version": "BAGFLOW-domain-Mono-2026-12-15",
+  "prng_algorithm": "SplitMix64-open52-v1",
+  "runs": 300,
+  "first_seed": 400000,
+  "last_seed": 400299,
+  "full_exports": 0,
+  "template": {
+      "BaggageCount": 60,
+      "Seed": 42,
+      "ArrivalMode": "Constant",
+      "MeanArrivalIntervalSeconds": 5,
+      "TransportMinSeconds": 6,
+      "TransportModeSeconds": 9,
+      "TransportMaxSeconds": 13,
+      "MeanInspectionSeconds": 4,
+      "WeightBaseMeanKg": 18,
+      "WeightBaseStdKg": 4,
+      "MinWeightKg": 5,
+      "MaxWeightKg": 32,
+      "HeavyWeightThresholdKg": 23,
+      "FlagProbability": 0.08,
+      "BlockageRatePerSecond": 0,
+      "BlockageDurationSeconds": 8,
+      "SimulationStepSeconds": 0.1,
+      "PlaybackSpeed": 10,
+      "MaxSimulatedSeconds": 10800
+    }
+}

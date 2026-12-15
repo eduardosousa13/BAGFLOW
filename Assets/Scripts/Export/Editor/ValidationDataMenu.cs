@@ -70,6 +70,50 @@ namespace AirportBaggageSimulator.EditorTools
             Debug.Log("BAGFLOW M5: validation data written to " + output);
         }
 
+        // A separate, new directory is mandatory: historical datasets are never regenerated here.
+        [MenuItem("BAGFLOW/M5/Generate additional paired scenarios")]
+        public static void GenerateAdditionalScenarios()
+        {
+            string output = Path.Combine(DefaultOutput, "additional_paired");
+            string[] args = Environment.GetCommandLineArgs();
+            for (int i = 0; i < args.Length - 1; i++)
+                if (args[i] == "-bagflowOut") output = args[i + 1];
+            try
+            {
+                GenerateAdditional(output);
+                Debug.Log("BAGFLOW M5: paired scenarios written to " + output);
+                if (Application.isBatchMode) EditorApplication.Exit(0);
+            }
+            catch (Exception error)
+            {
+                Debug.LogException(error);
+                if (Application.isBatchMode) EditorApplication.Exit(1);
+                else throw;
+            }
+            finally { EditorUtility.ClearProgressBar(); }
+        }
+
+        public static void GenerateAdditional(string output)
+        {
+            if (Directory.Exists(output) || File.Exists(output))
+                throw new IOException("Additional scenarios require a NEW output directory: " + output);
+            Directory.CreateDirectory(output);
+            var options = new ExportOptions { AppVersion = Application.version };
+            int[] seeds = ValidationBatchRunner.Seeds(400000, ScenarioRuns);
+            string[] names = { "base", "no_block", "low_demand", "low_demand_no_block", "low_demand_frequent",
+                "service4_constant", "service4_constant_no_block", "service4_exponential", "service4_exponential_no_block" };
+            foreach (string name in names)
+            {
+                var config = new SimulationConfig();
+                if (name.StartsWith("low_demand", StringComparison.Ordinal)) config.MeanArrivalIntervalSeconds = 10;
+                if (name.StartsWith("service4", StringComparison.Ordinal)) config.MeanInspectionSeconds = 4;
+                if (name.Contains("exponential")) config.ArrivalMode = ArrivalMode.Exponential;
+                if (name.Contains("no_block")) config.BlockageRatePerSecond = 0;
+                if (name.EndsWith("frequent", StringComparison.Ordinal)) config.BlockageRatePerSecond = 1.0 / 20;
+                Batch(output, name, config, seeds, 0, options);
+            }
+        }
+
         private static void Batch(string output, string name, SimulationConfig template, int[] seeds, int fullExports, ExportOptions options)
         {
             ValidationBatchRunner.RunBatch(Path.Combine(output, name), name, template, seeds, fullExports, options,

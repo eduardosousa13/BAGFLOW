@@ -1,0 +1,20 @@
+{
+  "generated_date": "2026-12-15",
+  "execution": "C# domain sources compiled with Unity-bundled Mono; outside Unity Editor",
+  "app_version": "BAGFLOW-domain-Mono-2026-12-15",
+  "base_commit": "323e90612fd6f8efc34026ea7f2454aec5315a7b",
+  "runs_per_scenario": 300,
+  "first_seed": 400000,
+  "last_seed": 400299,
+  "scenarios": 9,
+  "source_sha256": {
+    "Assets/Scripts/Contracts/SimulationContracts.cs": "cb34775de6ac5c7027a9ab2e1954bd918d7850dfc0ce13c434b0e514b5cfd102",
+    "Assets/Scripts/Probability/DistributionSampler.cs": "9ac0aa7ac4585341c2d4530c78979019377c2efba0508ae45ff74745783417b5",
+    "Assets/Scripts/Probability/DeterministicRandomStreamProvider.cs": "2022e1646f178cd21b97d23a5e9ec7f8553ea4bee0c284e1775884a08585f4d4",
+    "Assets/Scripts/Simulation/SimulationEngine.cs": "f9d42c1be034dfcf1f7fd18e1ec0ab9ce9f4cfba75315a04e68c5c8da8899582",
+    "Assets/Scripts/Simulation/EngineConfiguration.cs": "99e6f5bfb7ecf672d7295e1707389dc3f4f936ca5f343d7312550ce3964800d4",
+    "Assets/Scripts/Export/SimulationExporter.cs": "40d5de131a76b5c0db1a4a1d9dfadd396716877502c350a245529a09488c161b",
+    "Assets/Scripts/Export/CsvFormat.cs": "58fba7b01947309c2c3f8462dc3dfd7cd387bf2a66d473618f1face814e8b378",
+    "Assets/Scripts/Export/ValidationBatchRunner.cs": "ae7a02e3d6c91ee5a5a5a5685c9e09a8e4bb9eb49e2c4f5714ab6d73acabd85c"
+  }
+}

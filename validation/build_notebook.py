@@ -22,9 +22,9 @@ def code(text):
 md(r"""
 # BAGFLOW — validação estatística das cinco variáveis aleatórias (M5)
 
-Este notebook lê **exclusivamente dados exportados pelo Unity** (motor M3 real + geradores M2 reais, Unity 6000.6.7f1)
+As secções de validação leem **dados exportados pelo Unity** (motor M3 real + geradores M2 reais, Unity 6000.6.7f1)
 pelo exportador C# `SimulationExporter` / `ValidationBatchRunner` (ver `docs/M5_VALIDATION_EXPORT.md`).
-Não há dados sintéticos: se a pasta `validation/data/unity` não existir, o notebook pára e indica como gerá-la.
+A secção didática usa referências Python identificadas, sem as misturar com os CSV reais. Se a pasta `validation/data/unity` não existir, o notebook pára e indica como gerá-la.
 
 | Conjunto | Origem | Uso |
 |---|---|---|
@@ -34,6 +34,7 @@ Não há dados sintéticos: se a pasta `validation/data/unity` não existir, o n
 | `scenario_*` | 300 execuções por cenário | comparação de cenários (não substituem os parâmetros aprovados) |
 
 Fórmulas: `docs/MATH_MODELS.md`; implementação em `validation/bagflow_analysis.py` (testada em `test_analysis.py`).
+**Estado de execução:** resultados históricos de 22/10 em células idênticas podem ser preservados; células novas/alteradas exigem nova execução.
 Convenções: tempo em s, peso em kg; FDP/FMP teóricas sobrepostas a histogramas normalizados; FDPC empírica vs teórica;
 erros-padrão de grandes amostras (z = (estimativa − teoria)/EP).
 """)
@@ -44,10 +45,13 @@ import numpy as np
 import pandas as pd
 import matplotlib
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 
 HERE = os.path.abspath("") if os.path.basename(os.path.abspath("")) == "validation" else os.path.join(os.path.abspath(""), "validation")
 sys.path.insert(0, HERE)
 import bagflow_analysis as ba
+import reference_samplers as ref
+import random
 
 DATA = os.path.join(HERE, "data", "unity")
 FIG = os.path.join(HERE, "figures")
@@ -66,6 +70,35 @@ def save(fig, name):
     plt.show()
 
 print("numpy", np.__version__, "| pandas", pd.__version__, "| matplotlib", matplotlib.__version__)
+""")
+
+md(r"""
+## 0. Construção didática a partir de uniformes
+Estas amostras **Python de referência** usam `random.Random`, não SplitMix64 e não são exportações Unity.
+Servem para explicar `validation/reference_samplers.py`; as secções seguintes validam exclusivamente os CSV do motor.
+No C#, os mecanismos correspondem aos geradores em `Assets/Scripts/Probability`.
+
+* Triangular: para U∈(0,1), q=(c−a)/(b−a), usar a+√(U(b−a)(c−a)) se U<q;
+  caso contrário b−√((1−U)(b−a)(b−c)). É a inversa da FDPC por ramos.
+* Exponencial: T=−ln(1−U)/λ (transformada inversa).
+* Normal truncada: Box–Muller Z=√(−2 ln U₁) cos(2πU₂), W=μ+σZ;
+  rejeitar W fora de [L,H] e repetir. Não fazer clamp.
+* Binomial: Aᵢ=1{Uᵢ<p}; K=Σ Aᵢ. No motor soma decisões reais de inspeção.
+* Poisson: intervalos Eᵢ=−ln(1−Uᵢ)/λ, instantes Sₖ=Σ Eᵢ;
+  N(T)=#{k:Sₖ<T}. São ocorrências numa janela fixa, não uma contagem sorteada de novo.
+""")
+
+code(r"""
+# Referência independente, parâmetros aprovados, seed fixa; nunca alimenta os testes aos CSV.
+rng_ref = random.Random(42)
+didactic = {
+    "Triangular (s)": [ref.triangular(rng_ref, 6, 9, 13) for _ in range(1000)],
+    "Exponencial (s)": [ref.exponential(rng_ref, 1/8) for _ in range(1000)],
+    "Normal truncada (kg)": [ref.truncated_normal(rng_ref, 18, 4, 5, 32) for _ in range(1000)],
+    "Binomial (60, 0.08)": [ref.binomial_batch(rng_ref, 60, .08) for _ in range(1000)],
+    "Poisson (120 s)": [len(ref.poisson_events(rng_ref, 1/120, 120)) for _ in range(1000)],
+}
+pd.DataFrame(didactic).describe().T
 """)
 
 md("## 1. Dados e proveniência")
@@ -113,11 +146,16 @@ Para variáveis discretas: frequências relativas vs FMP e FDPC em escada.
 """)
 
 code(r"""
-def continuous_validation(x, law, title, unit, fname, bins=50, value_range=None, extra=None):
+def continuous_validation(x, law, title, unit, fname, bins=50, value_range=None, extra=None, style="points"):
     x = np.asarray(x, float)
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.8))
     dens, edges = ba.density_histogram(x, bins=bins, value_range=value_range)
-    a1.bar(edges[:-1], dens, width=np.diff(edges), align="edge", color=C_EMP, alpha=0.55, label=f"histograma normalizado (n={len(x)})")
+    if style == "points":
+        a1.plot((edges[:-1] + edges[1:]) / 2, dens, "o", ms=3, color=C_EMP,
+                label=f"densidade por bin (n={len(x)})")
+    else:
+        a1.bar(edges[:-1], dens, width=np.diff(edges), align="edge", color=C_EMP, alpha=.55,
+               label=f"histograma normalizado (n={len(x)})")
     grid = np.linspace(edges[0], edges[-1], 600)
     a1.plot(grid, law.pdf(grid), color=C_TH, lw=2, label="FDP teórica")
     if extra: extra(a1, grid)
@@ -137,18 +175,53 @@ def discrete_validation(counts, pmf, title, fname, label):
     kmax = int(max(counts.max(), np.searchsorted(np.cumsum(pmf(np.arange(400))), 1 - 1e-6)))
     ks = np.arange(kmax + 1)
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.8))
-    a1.bar(ks - 0.2, ba.relative_frequencies(counts, ks), width=0.4, color=C_EMP, label=f"frequência relativa ({len(counts)} {label})")
-    a1.bar(ks + 0.2, pmf(ks), width=0.4, color=C_TH, alpha=0.8, label="FMP teórica")
+    a1.plot(ks, ba.relative_frequencies(counts, ks), "o", color=C_EMP, label=f"frequência relativa ({len(counts)} {label})")
+    a1.plot(ks, pmf(ks), ".-", color=C_TH, alpha=0.8, label="FMP teórica")
     a1.set(title=f"{title}: FMP", xlabel="k", ylabel="P(K = k)"); a1.legend(fontsize=8)
     emp = np.array([(counts <= k).mean() for k in ks])
     a2.step(ks, emp, where="post", color=C_EMP, label="FDPC empírica")
     a2.step(ks, np.cumsum(pmf(ks)), where="post", color=C_TH, ls="--", label="FDPC teórica")
     a2.set(title=f"{title}: FDPC", xlabel="k", ylabel="F(k)"); a2.legend(fontsize=8)
+    for ax in (a1, a2): ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     save(fig, fname)
     stat, dof, p = ba.chi_square_discrete(counts, pmf, kmax)
     print(f"Qui-quadrado (células com esperado ≥ 5): X² = {stat:.2f}, gl = {dof}, p-valor = {p:.3f}")
 
 moments = []
+""")
+
+md(r"""
+### Amostras geradas em Python: confronto visual por variável
+Os pontos seguintes mostram apenas as referências a partir de uniformes. As densidades contínuas
+são frequências relativas divididas pela largura dos bins; nas discretas usam-se frequências por inteiro.
+Estes gráficos não substituem a validação do motor nas secções seguintes.
+""")
+
+code(r"""
+reference_continuous = [
+    ("Triangular (s)", ba.Triangular(6, 9, 13)),
+    ("Exponencial (s)", ba.Exponential(1/8)),
+    ("Normal truncada (kg)", ba.TruncatedNormal(18, 4, 5, 32)),
+]
+fig, axes = plt.subplots(3, 1, figsize=(10, 9))
+for ax, (name, law) in zip(axes, reference_continuous):
+    values = np.asarray(didactic[name])
+    density, edges = ba.density_histogram(values, bins=35)
+    ax.plot((edges[:-1]+edges[1:])/2, density, "o", ms=3, label="Python de referência: densidade por bin")
+    grid = np.linspace(edges[0], edges[-1], 500)
+    ax.plot(grid, law.pdf(grid), label="FDP teórica")
+    ax.set(title=name, xlabel=name, ylabel="densidade"); ax.legend(fontsize=8)
+save(fig, "ref_geradores_continuos")
+fig, axes = plt.subplots(2, 1, figsize=(10, 6))
+for ax, name, pmf in [(axes[0], "Binomial (60, 0.08)", lambda k: ba.binomial_pmf(k, 60, .08)),
+                       (axes[1], "Poisson (120 s)", lambda k: ba.poisson_pmf(k, 1))]:
+    values = np.asarray(didactic[name], int)
+    support = np.arange(max(12, values.max()) + 1)
+    ax.plot(support, ba.relative_frequencies(values, support), "o", label="Python de referência: frequência relativa")
+    ax.plot(support, pmf(support), ".-", label="FMP teórica")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.set(title=name, xlabel="k", ylabel="P(K=k)"); ax.legend(fontsize=8)
+save(fig, "ref_geradores_discretos")
 """)
 
 md(r"""
@@ -190,11 +263,14 @@ Exponencial(1/8). Não são sorteados.
 
 code(r"""
 b = samples.bags
-fig, ax = plt.subplots(figsize=(11, 3.6))
-for col, lab, c in [("inspection_s", "inspeção (sorteada)", C_EMP), ("queue_wait_s", "espera na fila (derivada)", "#F2B33D"), ("total_s", "tempo total (derivado)", "#2FBF71")]:
+fig, axes = plt.subplots(3, 1, figsize=(10, 8))
+for ax, (col, lab, c) in zip(axes, [("inspection_s", "inspeção (sorteada)", C_EMP), ("queue_wait_s", "espera na fila (derivada)", "#F2B33D"), ("total_s", "tempo total (derivado)", "#2FBF71")]):
     ax.hist(b[col].dropna(), bins=120, density=True, histtype="step", lw=1.6, color=c, label=lab)
-grid = np.linspace(0, 120, 400); ax.plot(grid, expo.pdf(grid), color=C_TH, ls="--", label="FDP Exp(1/8)")
-ax.set(xlim=(0, 600), xlabel="s", ylabel="densidade", title="Três tempos diferentes (samples_n500)"); ax.legend(fontsize=8)
+    ax.set(xlabel="s", ylabel="densidade", title=lab)
+    ax.legend(fontsize=8)
+grid = np.linspace(0, b.inspection_s.max(), 400)
+axes[0].plot(grid, expo.pdf(grid), color=C_TH, ls="--", label="FDP Exp(1/8)")
+axes[0].legend(fontsize=8)
 save(fig, "va2_tempos_distintos")
 pd.DataFrame({c: b[c].describe() for c in ["inspection_s", "queue_wait_s", "total_s"]}).T
 """)
@@ -257,9 +333,9 @@ for seed in binom.runs.seed[:8]:
     t = np.sort(binom.blockages.loc[binom.blockages.seed == seed, "scheduled_time_s"].to_numpy())
     a1.step(np.concatenate([[0], t]), np.arange(len(t) + 1), where="post", lw=1, alpha=0.7)
 tt = np.linspace(0, binom.runs.end_time_s.max(), 50); a1.plot(tt, rate * tt, color=C_TH, lw=2, ls="--", label="E[N(t)] = λt")
-a1.set(title="Contagem acumulada de ocorrências N(t) (8 execuções)", xlabel="tempo simulado (s)", ylabel="N(t)"); a1.legend(fontsize=8)
+a1.set(title="Ocorrências acumuladas N(t)\n8 execuções", xlabel="tempo simulado (s)", ylabel="N(t)"); a1.legend(fontsize=8)
 a2.scatter(binom.runs.end_time_s, binom.runs.blockage_occurrences, s=5, alpha=0.3, color=C_EMP)
-a2.set(title="Total por execução depende da duração (não usar como Poisson fixa)", xlabel="duração da execução (s)", ylabel="ocorrências")
+a2.set(title="Total depende da duração\nNão é Poisson de exposição fixa", xlabel="duração da execução (s)", ylabel="ocorrências")
 save(fig, "va5_poisson_processo")
 """)
 
@@ -324,7 +400,7 @@ table.columns = ["espera média [s]", "tempo total médio [s]", "utilização", 
 se = pd.DataFrame({name: runs[cols].std(ddof=1) / math.sqrt(len(runs)) for name, runs in scen.items()}).T
 table.insert(1, "EP espera", se["mean_queue_wait_s"]); table.insert(3, "EP total", se["mean_total_s"])
 table.insert(0, "execuções", [len(runs) for runs in scen.values()])
-print("Médias por execução; EP = erro-padrão da média entre execuções. Diferenças menores que ~2 EP não são distinguíveis.")
+print("Médias por execução; EP = erro-padrão da média entre execuções. Estes conjuntos históricos usam seeds diferentes; a comparação emparelhada aparece abaixo.")
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.6))
 axs[0].boxplot([runs.mean_total_s for runs in scen.values()], tick_labels=list(scen.keys())); axs[0].set(title="Tempo total médio por execução", ylabel="s")
 axs[1].boxplot([runs.end_time_s for runs in scen.values()], tick_labels=list(scen.keys())); axs[1].set(title="Duração da execução", ylabel="s")
@@ -334,6 +410,50 @@ table
 """)
 
 md(r"""
+### Cenários adicionais emparelhados (opcional, separado do histórico)
+Gerar no Unity: **BAGFLOW → M5 → Generate additional paired scenarios**, ou batch
+`-executeMethod AirportBaggageSimulator.EditorTools.ValidationDataMenu.GenerateAdditionalScenarios`.
+O destino por defeito é `validation/data/unity/additional_paired`; deve ser **novo**.
+O conjunto incluído em 15/12 foi executado diretamente com o motor/exportador C# no Mono fornecido pelo Unity,
+fora do Editor; o campo `app_version` contém `BAGFLOW-domain-Mono-2026-12-15` e `provenance.json` regista esta origem.
+Não corresponde a um novo ensaio gráfico ou Test Runner Unity.
+Todos os cenários usam as mesmas 300 seeds (400000–400299), permitindo diferenças por seed.
+Baixa procura: intervalo médio 10 s, serviço 8 s, ρ=0,8; frequente: λB=1/20 s⁻¹.
+Perfis service4: intervalo 5 s, serviço 4 s, ρ=0,8, chegadas constantes/exponenciais e bloqueios on/off.
+São experiências didáticas adicionais; ρ<1 não garante filas pequenas numa execução finita com paragens.
+A evidência anterior em `docs/auditoria-2026-12-15/cenarios_emparelhados.csv` provém do ensaio C#
+fora do Editor, e não é importada como uma exportação Unity.
+""")
+
+code(r"""
+additional = os.path.join(DATA, "additional_paired")
+pairs = [("base", "no_block"), ("low_demand", "low_demand_no_block"),
+         ("low_demand_frequent", "low_demand_no_block"),
+         ("service4_constant", "service4_constant_no_block"),
+         ("service4_exponential", "service4_exponential_no_block")]
+paired_rows = []
+for left, right in pairs:
+    paths = [os.path.join(additional, name) for name in (left, right)]
+    if not all(os.path.isfile(os.path.join(path, "batch.json")) for path in paths):
+        print(f"Par ausente: {left} / {right}. Gerar os cenários adicionais no Unity (instruções acima).")
+        continue
+    a, b = [ba.load_batch(path, with_bags=False) for path in paths]
+    for metric in ("mean_queue_wait_s", "mean_total_s", "end_time_s", "blocked_seconds"):
+        result = ba.paired_difference(a.runs, b.runs, metric)
+        paired_rows.append({"diferença (esquerda − direita)": left + " − " + right, "métrica": metric, **result})
+if paired_rows:
+    display(pd.DataFrame(paired_rows))
+print("IC 95% t de Student para a média das diferenças por seed; intervalos individuais, sem correção de multiplicidade.")
+""")
+
+md(r"""
+### Leitura dos testes e multiplicidade
+O resultado histórico da Binomial **p=0,038** é preservado. A α=0,05 é um alerta isolado,
+não prova de erro no gerador. Com vários testes, a probabilidade de pelo menos um falso alerta aumenta
+(para m testes independentes, 1−(1−α)^m; aqui nem todos são independentes).
+Não se escolhem seeds nem se aumenta N até o p-valor passar. As hipóteses, parâmetros e dados históricos
+mantêm-se; resultados adicionais devem ser apresentados em separado.
+
 ## 11. Limitações
 * Os parâmetros são **didáticos** (ver `docs/DATA_SOURCES.md`); a validação demonstra que a implementação segue as leis
   escolhidas, não que estas descrevem um aeroporto real.

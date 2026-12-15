@@ -428,3 +428,18 @@ def queue_length_series(events: pd.DataFrame):
 def time_average(times, values, end_time: float) -> float:
     durations = np.diff(np.concatenate([times, [end_time]]))
     return float(np.sum(values * durations) / end_time)
+
+
+def paired_difference(left, right, metric):
+    """Mean left-minus-right with a Student 95% CI; require exact unique seed matching."""
+    if left.seed.duplicated().any() or right.seed.duplicated().any():
+        raise ValueError("Duplicate seeds prevent paired comparison")
+    if set(left.seed) != set(right.seed) or len(left) < 2:
+        raise ValueError("Paired comparison requires identical seed sets and at least two runs")
+    delta = left.set_index("seed")[metric] - right.set_index("seed")[metric]
+    if not np.isfinite(delta).all():
+        raise ValueError("Non-finite paired observations")
+    mean = float(delta.mean())
+    se = float(delta.std(ddof=1) / math.sqrt(len(delta)))
+    margin = float(stats.t.ppf(.975, len(delta) - 1)) * se
+    return {"n": len(delta), "média": mean, "EP": se, "IC95 inferior": mean-margin, "IC95 superior": mean+margin}
