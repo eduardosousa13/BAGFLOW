@@ -6,16 +6,16 @@ namespace AirportBaggageSimulator
     /// Bag colours/labels are keyed by the shared BagState; no second state system exists.</summary>
     public static class UiTheme
     {
-        public static readonly Color Background = Hex("0E1621");
-        public static readonly Color Panel = Hex("152130");
-        public static readonly Color PanelAlt = Hex("1C2B3D");
-        public static readonly Color Stroke = Hex("2B3C52");
+        public static readonly Color Background = Hex("172531");
+        public static readonly Color Panel = Hex("203342");
+        public static readonly Color PanelAlt = Hex("2B4253");
+        public static readonly Color Stroke = Hex("466075");
         public static readonly Color Text = Hex("E8EEF5");
-        public static readonly Color TextDim = Hex("8FA1B5");
+        public static readonly Color TextDim = Hex("B0C1CE");
         public static readonly Color Accent = Hex("3D8BFD");
         public static readonly Color Good = Hex("2FBF71");
         public static readonly Color Warn = Hex("F2B33D");
-        public static readonly Color Bad = Hex("F0524F");
+        public static readonly Color Bad = Hex("F29B50");
         public static readonly Color Belt = Hex("27384C");
         public static readonly Color ScannerBusy = Hex("B26CFF");
 
@@ -23,12 +23,12 @@ namespace AirportBaggageSimulator
         {
             switch (state)
             {
-                case BagState.WaitingEntry: return Hex("8FA1B5");
+                case BagState.WaitingEntry: return Hex("B0C1CE");
                 case BagState.Transporting: return Hex("3D8BFD");
                 case BagState.ScannerQueue: return Hex("F2B33D");
                 case BagState.Scanning: return Hex("B26CFF");
                 case BagState.Approved: return Hex("2FBF71");
-                case BagState.Flagged: return Hex("F0524F");
+                case BagState.Flagged: return Hex("F29B50");
                 default: return Hex("5B6B7D");
             }
         }

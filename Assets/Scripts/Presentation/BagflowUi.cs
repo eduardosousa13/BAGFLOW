@@ -18,6 +18,8 @@ namespace AirportBaggageSimulator
         [SerializeField] private SimulationController controller;
 
         private SimulationController subscribedTo;
+        private UnityEngine.UI.Text headerClock;
+        public void SetHeaderClock(UnityEngine.UI.Text value) { headerClock=value; }
 
         public BaggageWorldView World { get { return world; } }
         public DashboardView Dashboard { get { return dashboard; } }
@@ -26,6 +28,7 @@ namespace AirportBaggageSimulator
         internal void Wire(BaggageWorldView worldView, DashboardView dashboardView, SimulationControlPanel panel)
         {
             world = worldView; dashboard = dashboardView; controls = panel;
+            IndustrialLayout.Apply(this);
             if (isActiveAndEnabled) OnEnable(); // Awake/OnEnable ran at AddComponent, before the views were assigned
         }
 
@@ -35,7 +38,7 @@ namespace AirportBaggageSimulator
             if (subscribedTo == null) TrySubscribeController();
         }
 
-        private void Awake() { EnsureEventSystem(); }
+        private void Awake() { EnsureEventSystem(); if (world != null && controls != null && dashboard != null) IndustrialLayout.Apply(this); }
 
         private void OnEnable()
         {
@@ -46,10 +49,15 @@ namespace AirportBaggageSimulator
 
         private void TrySubscribeController()
         {
+            if (world == null || dashboard == null || controls == null) return;
             var target = controller != null ? controller : FindFirstObjectByType<SimulationController>();
             if (target == null || target == subscribedTo) return;
-            target.ExportCompleted += OnExportCompleted;
             subscribedTo = target;
+            target.ExportCompleted += OnExportCompleted;
+            target.ConfigurationAccepted += OnConfigurationAccepted;
+            target.PlaybackStateChanged += OnPlaybackStateChanged;
+            if (target.AcceptedConfiguration != null) OnConfigurationAccepted(target.AcceptedConfiguration);
+            OnPlaybackStateChanged(target.IsRunning);
         }
 
         private void OnDisable() { Unsubscribe(); }
@@ -57,11 +65,21 @@ namespace AirportBaggageSimulator
         private void Unsubscribe()
         {
             if (dashboard != null) dashboard.Rendered -= OnRendered;
-            if (subscribedTo != null) subscribedTo.ExportCompleted -= OnExportCompleted;
+            if (subscribedTo != null) {
+                subscribedTo.ExportCompleted -= OnExportCompleted;
+                subscribedTo.ConfigurationAccepted -= OnConfigurationAccepted;
+                subscribedTo.PlaybackStateChanged -= OnPlaybackStateChanged;
+            }
             subscribedTo = null;
         }
 
-        private void OnRendered(SimulationSnapshot snapshot) { if (controls != null) controls.NotifySnapshot(snapshot); }
+        private void OnConfigurationAccepted(SimulationConfig config) { if (world != null) world.SetConfiguration(config); if (dashboard != null) dashboard.ClearMessage(); }
+        private void OnPlaybackStateChanged(bool running) { if (world != null) world.SetRunning(running); if (dashboard != null) dashboard.SetRunning(running); }
+
+        private void OnRendered(SimulationSnapshot snapshot) {
+            if (controls != null) controls.NotifySnapshot(snapshot);
+            if (headerClock != null && dashboard != null) headerClock.text=dashboard.SimulatedTimeText;
+        }
 
         public void OnExportCompleted(string path)
         {

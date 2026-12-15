@@ -1,0 +1,22 @@
+{
+  "name": "BAGFLOW.PlayModeTests",
+  "rootNamespace": "AirportBaggageSimulator.Tests",
+  "references": [
+    "BAGFLOW.Contracts",
+    "BAGFLOW.Integration",
+    "BAGFLOW.Composition",
+    "BAGFLOW.Simulation",
+    "BAGFLOW.Presentation",
+    "BAGFLOW.Export",
+    "BAGFLOW.Export.Unity",
+    "Unity.InputSystem",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "defineConstraints": [
+    "UNITY_EDITOR"
+  ]
+}

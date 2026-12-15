@@ -213,6 +213,28 @@ namespace AirportBaggageSimulator
             if (started) { var handler = PlaybackSpeedRequested; if (handler != null) handler(value); }
         }
 
+        private Text presetLabel;
+        public void SetPresetLabel(Text label) { presetLabel = label; }
+        public void ApplyPreset(int index)
+        {
+            if (running) { ShowValidationError("Pause a execução antes de escolher um perfil. O perfil aplica-se ao iniciar."); return; }
+            if (index < 0 || index > 3) { ShowValidationError("Perfil inválido."); return; }
+            string count = fields.BaggageCount.text, seed = fields.Seed.text;
+            ApplyDefaults();
+            fields.BaggageCount.text = count; fields.Seed.text = seed;
+            switch (index) {
+                case 0: break;
+                case 1: fields.MeanArrival.text = "10"; break;
+                case 2: fields.MeanArrival.text = "2.5"; break;
+                case 3: fields.MeanArrival.text = "10"; fields.BlockageInterval.text = "20"; break;
+                default: ShowValidationError("Perfil inválido."); return;
+            }
+            string[] names = { "Didático", "Baixa procura", "Alta procura", "Bloqueios frequentes" };
+            if(presetLabel != null) presetLabel.text = "Perfil: " + names[index] + " · aplicar ao iniciar";
+            ShowValidationError(null);
+            Refresh();
+        }
+
         public void ToggleArrivalMode()
         {
             arrivalMode = arrivalMode == ArrivalMode.Constant ? ArrivalMode.Exponential : ArrivalMode.Constant;

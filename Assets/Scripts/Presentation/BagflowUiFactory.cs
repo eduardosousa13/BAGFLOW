@@ -264,6 +264,7 @@ namespace AirportBaggageSimulator
             fill.rectTransform.anchorMax = new Vector2(0f, 1f);
             var view = body.gameObject.AddComponent<BaggageSpriteView>();
             view.Wire(rect, body, strap, label, back.rectTransform, fill);
+            view.PrepareAppearance();
             back.gameObject.SetActive(false);
             return view;
         }

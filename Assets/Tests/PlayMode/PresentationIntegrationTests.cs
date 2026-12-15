@@ -84,7 +84,6 @@ namespace AirportBaggageSimulator.Tests
 
         [UnityTest] public IEnumerator EveryAdvancedInputReceivesThePointerInFactoryAndSavedPrefab()
         {
-            yield return new EnterPlayMode();
             foreach (bool savedPrefab in new[] { false, true })
             {
                 var ui = savedPrefab
@@ -106,19 +105,17 @@ namespace AirportBaggageSimulator.Tests
                         var pointer = new PointerEventData(EventSystem.current) { position = position };
                         var hits = new System.Collections.Generic.List<RaycastResult>();
                         raycaster.Raycast(pointer, hits);
-                        Assert.Greater(hits.Count, 0, "No hit for " + field.name);
+                        Assert.Greater(hits.Count, 0, "No hit for " + field.name+" position="+position+" screen="+Screen.width+"x"+Screen.height+" canvas="+ui.GetComponent<Canvas>().renderMode+" playing="+Application.isPlaying+" paused="+EditorApplication.isPaused+" frame="+Time.frameCount);
                         Assert.AreSame(field.gameObject, hits[0].gameObject,
                             (savedPrefab ? "Saved prefab" : "Factory") + ": another control covers an advanced input.");
                     }
                 }
                 finally { Cleanup(ui.gameObject); }
             }
-            yield return new ExitPlayMode();
         }
 
         [UnityTest] public IEnumerator EnableDisableCyclesDoNotDuplicateSubscriptions()
         {
-            yield return new EnterPlayMode();
             var ui = BagflowUiFactory.Build();
             try
             {
@@ -138,12 +135,10 @@ namespace AirportBaggageSimulator.Tests
                 Assert.AreEqual(1, Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length);
             }
             finally { Cleanup(ui.gameObject); }
-            yield return new ExitPlayMode();
         }
 
         [UnityTest] public IEnumerator RealEngineDrivesTheUiThroughControllerAndComposition()
         {
-            yield return new EnterPlayMode();
             var ui = BagflowUiFactory.Build();
             var host = new GameObject("Integration");
             host.SetActive(false);
@@ -157,10 +152,11 @@ namespace AirportBaggageSimulator.Tests
             host.SetActive(true);
             try
             {
-                yield return null; // composition Start
-                Assert.IsNotNull(composition.Engine);
-                foreach (int n in new[] { 1, 60, 500 })
-                    RunToCompletion(ui, controller, n);
+                yield return AwaitComposition(composition); // Wait for the real player lifecycle.
+                Assert.IsNotNull(composition.Engine, "playing="+Application.isPlaying+" paused="+EditorApplication.isPaused+" frame="+Time.frameCount+" enabled="+composition.isActiveAndEnabled);
+                foreach (var mode in new[] { ArrivalMode.Constant, ArrivalMode.Exponential })
+                    foreach (int n in new[] { 1, 60, 500 })
+                        RunToCompletion(ui, controller, n, mode);
 
                 // Export without an adapter surfaces the controller's error in the dashboard.
                 ui.Controls.ClickExport();
@@ -177,7 +173,7 @@ namespace AirportBaggageSimulator.Tests
                 // Reset returns to the initial state, parked.
                 ui.Controls.ClickReset();
                 Assert.LessOrEqual(ui.World.ActiveBagCount, 1, "only the t=0 arrival may be visible");
-                Assert.AreEqual("00:00.0", ui.Dashboard.SimulatedTimeText);
+                Assert.AreEqual("00:00,0", ui.Dashboard.SimulatedTimeText);
                 Assert.AreEqual("PRONTO", ui.Dashboard.Status);
                 Assert.IsFalse(ui.Controls.IsComplete);
                 Assert.IsFalse(ui.Controls.IsRunning);
@@ -189,10 +185,9 @@ namespace AirportBaggageSimulator.Tests
                 StringAssert.Contains("FlagProbability", ui.Controls.ErrorText);
             }
             finally { Cleanup(host, ui.gameObject); }
-            yield return new ExitPlayMode();
         }
 
-        private static void RunToCompletion(BagflowUi ui, SimulationController controller, int n)
+        private static void RunToCompletion(BagflowUi ui, SimulationController controller, int n, ArrivalMode mode)
         {
             var c = ui.Controls;
             c.ClickReset();
@@ -201,6 +196,7 @@ namespace AirportBaggageSimulator.Tests
             c.Fields.BaggageCount.text = n.ToString();
             c.Fields.MeanArrival.text = "1";
             c.Fields.MeanInspection.text = "2";
+            if(mode==ArrivalMode.Exponential)c.ToggleArrivalMode();
             c.SelectSpeed(20);
             c.ClickStart();
             Assert.IsNull(string.IsNullOrEmpty(c.ErrorText) ? null : c.ErrorText, "start error: " + c.ErrorText);
@@ -223,7 +219,7 @@ namespace AirportBaggageSimulator.Tests
             }
             Assert.IsTrue(c.IsComplete, "N=" + n + " completed within " + last + " frames");
             Assert.AreEqual("CONCLUÍDA", ui.Dashboard.Status);
-            Assert.AreEqual(n.ToString(), ui.Dashboard.CompletedText);
+            Assert.AreEqual(n + " / " + n, ui.Dashboard.CompletedText);
             int approved = int.Parse(ui.Dashboard.ApprovedText), flagged = int.Parse(ui.Dashboard.FlaggedText);
             Assert.AreEqual(n, approved + flagged);
             Assert.AreEqual(approved.ToString(), ui.World.ApprovedLane.Value);
@@ -235,9 +231,17 @@ namespace AirportBaggageSimulator.Tests
             Assert.LessOrEqual(ui.World.ActiveBagCount, 2 * WorldLayout.MaxExitVisible);
         }
 
+        private static IEnumerator AwaitComposition(SimulationComposition composition)
+        {
+            double deadline=EditorApplication.timeSinceStartup+5;
+            while(composition.Engine==null && EditorApplication.timeSinceStartup<deadline) {
+                EditorApplication.QueuePlayerLoopUpdate();yield return null;
+            }
+            Assert.IsNotNull(composition.Engine,"The real Start did not compose within five seconds.");
+        }
+
         [UnityTest] public IEnumerator PauseFreezesTheDisplayedClockAndResumeContinues()
         {
-            yield return new EnterPlayMode();
             var ui = BagflowUiFactory.Build();
             var host = new GameObject("Integration");
             host.SetActive(false);
@@ -251,7 +255,7 @@ namespace AirportBaggageSimulator.Tests
             host.SetActive(true);
             try
             {
-                yield return null;
+                yield return AwaitComposition(composition);
                 ui.Controls.Fields.BaggageCount.text = "20";
                 ui.Controls.ClickStart();
                 for (int i = 0; i < 5; i++) controller.Advance(0.05);
@@ -267,7 +271,6 @@ namespace AirportBaggageSimulator.Tests
                 Assert.AreNotEqual(clock, ui.Dashboard.SimulatedTimeText);
             }
             finally { Cleanup(host, ui.gameObject); }
-            yield return new ExitPlayMode();
         }
     }
 }

@@ -117,7 +117,7 @@ namespace AirportBaggageSimulator.Tests
                     Assert.AreEqual(n, final.Metrics.Completed);
                     Assert.AreEqual(n, final.Metrics.Approved + final.Metrics.Flagged);
                     Assert.IsTrue(final.Bags.All(b => b.State == BagState.Approved || b.State == BagState.Flagged));
-                    Assert.AreEqual(n.ToString(), ui.Dashboard.CompletedText);
+                    Assert.AreEqual(n + " / " + n, ui.Dashboard.CompletedText);
                     Assert.AreEqual("CONCLUÍDA", ui.Dashboard.Status);
                     string bags = SimulationExporter.BagsCsv(composition.Engine.GetBagRecords());
                     string events = SimulationExporter.EventsCsv(composition.Engine.GetEventRecords());

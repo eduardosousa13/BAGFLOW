@@ -260,18 +260,18 @@ namespace AirportBaggageSimulator.Tests
             snapshot.Metrics.BlockageOccurrences = 2;
             snapshot.SimulationTimeSeconds = 75.5;
             ui.Dashboard.Render(snapshot);
-            Assert.AreEqual("01:15.5", ui.Dashboard.SimulatedTimeText);
+            Assert.AreEqual("01:15,5", ui.Dashboard.SimulatedTimeText);
             Assert.AreEqual("5", ui.Dashboard.TotalText);
-            Assert.AreEqual(snapshot.Metrics.Completed.ToString(), ui.Dashboard.CompletedText);
+            Assert.AreEqual(snapshot.Metrics.Completed + " / " + snapshot.Bags.Count, ui.Dashboard.CompletedText);
             Assert.AreEqual(snapshot.Metrics.Approved.ToString(), ui.Dashboard.ApprovedText);
             Assert.AreEqual(snapshot.Metrics.Flagged.ToString(), ui.Dashboard.FlaggedText);
             Assert.AreEqual("0", ui.Dashboard.QueueText);
             Assert.AreEqual("Livre", ui.Dashboard.ScannerText);
             Assert.AreEqual("2", ui.Dashboard.BlockageText);
-            Assert.AreEqual("16.0 s", ui.Dashboard.BlockedTimeText);
-            Assert.AreEqual("12.3 s", ui.Dashboard.MeanWaitText);
-            Assert.AreEqual("45.6 s", ui.Dashboard.MeanTotalText);
-            Assert.AreEqual("43.2 %", ui.Dashboard.UtilizationText);
+            Assert.AreEqual("16,0 s", ui.Dashboard.BlockedTimeText);
+            Assert.AreEqual("12,3 s", ui.Dashboard.MeanWaitText);
+            Assert.AreEqual("45,6 s", ui.Dashboard.MeanTotalText);
+            Assert.AreEqual("43,2 %", ui.Dashboard.UtilizationText);
         }
 
         [Test] public void DashboardScannerAndStatusFollowSnapshot()
@@ -302,10 +302,10 @@ namespace AirportBaggageSimulator.Tests
 
         [Test] public void DashboardFormatsClock()
         {
-            Assert.AreEqual("00:00.0", DashboardView.FormatClock(0));
-            Assert.AreEqual("01:05.9", DashboardView.FormatClock(65.99));
+            Assert.AreEqual("00:00,0", DashboardView.FormatClock(0));
+            Assert.AreEqual("01:05,9", DashboardView.FormatClock(65.99));
             Assert.AreEqual("1:01:01", DashboardView.FormatClock(3661));
-            Assert.AreEqual("00:00.0", DashboardView.FormatClock(double.NaN));
+            Assert.AreEqual("00:00,0", DashboardView.FormatClock(double.NaN));
         }
 
         // ---- Controls ----------------------------------------------------------------------------------

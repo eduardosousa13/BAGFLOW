@@ -11,7 +11,7 @@ namespace AirportBaggageSimulator
     public sealed class DashboardView : MonoBehaviour, ISimulationDashboardView
     {
         private const float MessageSeconds = 10f;
-        private static readonly CultureInfo Culture = CultureInfo.InvariantCulture;
+        private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("pt-PT");
 
         [SerializeField] private Text simulatedTime;
         [SerializeField] private Text total;
@@ -34,6 +34,9 @@ namespace AirportBaggageSimulator
         [SerializeField] private Text bannerText;
 
         private float messageTimer;
+        private bool? running;
+        private SimulationSnapshot latest;
+        public void SetRunning(bool value) { running = value; ApplyStatus(latest, latest == null || latest.Bags == null ? 0 : latest.Bags.Count); }
 
         /// <summary>Raised after every Render so other UI parts (control panel) can follow the run state.</summary>
         public event Action<SimulationSnapshot> Rendered;
@@ -70,6 +73,7 @@ namespace AirportBaggageSimulator
 
         public void Render(SimulationSnapshot snapshot)
         {
+            latest = snapshot;
             var bags = snapshot == null ? null : snapshot.Bags;
             int count = bags == null ? 0 : bags.Count;
             var m = snapshot == null ? null : snapshot.Metrics;
@@ -82,7 +86,7 @@ namespace AirportBaggageSimulator
             }
             else
             {
-                Set(completed, m.Completed.ToString(Culture));
+                Set(completed, m.Completed.ToString(Culture) + " / " + count.ToString(Culture));
                 Set(approved, m.Approved.ToString(Culture));
                 Set(flagged, m.Flagged.ToString(Culture));
                 Set(waitingEntry, m.WaitingEntry.ToString(Culture));
@@ -113,6 +117,7 @@ namespace AirportBaggageSimulator
                 (snapshot.SimulationTimeSeconds <= 0 && !snapshot.IsComplete); // t = 0: nothing has been simulated yet
             if (notStarted) { text = "PRONTO"; color = UiTheme.TextDim; }
             else if (snapshot.IsComplete) { text = "CONCLUÍDA"; color = UiTheme.Good; }
+            else if (running == false) { text = "EM PAUSA"; color = UiTheme.Warn; }
             else if (snapshot.BeltBlocked) { text = "TAPETE BLOQUEADO"; color = UiTheme.Bad; }
             else { text = "EM SIMULAÇÃO"; color = UiTheme.Accent; }
             Set(statusChip, text);
@@ -168,7 +173,7 @@ namespace AirportBaggageSimulator
             int h = whole / 3600, mi = (whole % 3600) / 60, s = whole % 60;
             int tenth = (int)((seconds - Math.Floor(seconds)) * 10.0);
             return h > 0 ? string.Format(Culture, "{0}:{1:00}:{2:00}", h, mi, s)
-                         : string.Format(Culture, "{0:00}:{1:00}.{2}", mi, s, tenth);
+                         : string.Format(Culture, "{0:00}:{1:00},{2}", mi, s, tenth);
         }
     }
 }

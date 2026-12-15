@@ -14,7 +14,7 @@ namespace AirportBaggageSimulator
         public const float QueueHeadX = 0.685f;
         public const float QueueSpacingX = 0.034f;
         public const float QueueY = 0.50f;
-        public const float WaitingBaseY = 0.71f;
+        public const float WaitingBaseY = 0.24f;
         public const float WaitingSpacingY = 0.062f;
         public const int MaxWaitingVisible = 4;
         public const int MaxQueueVisible = 6;
@@ -58,6 +58,35 @@ namespace AirportBaggageSimulator
         private Vector2 layerSize;
         private Vector2 bagSize;
         private int stamp;
+        [SerializeField] private BaggageDetailsView details;
+        private double heavyThreshold = 23;
+        private int selectedId = -1;
+        private bool running = true;
+        public int SelectedBagId { get { return selectedId; } }
+        public double HeavyThreshold { get { return heavyThreshold; } }
+        public BaggageDetailsView Details { get { return details; } }
+        public void SetDetails(BaggageDetailsView view) { details = view; }
+        public void SetConfiguration(SimulationConfig config) { heavyThreshold = config.HeavyWeightThresholdKg; selectedId = -1; }
+        public void SetRunning(bool value) {
+            running = value;
+            if (!value) { foreach (var view in active) view.Freeze(); belt.Freeze(); }
+        }
+        public void SelectBag(int id) {
+            selectedId = views.ContainsKey(id) ? id : -1;
+            foreach (var view in active) view.SetSelected(view.BagId == selectedId);
+            UpdateDetails();
+        }
+        private void UpdateDetails() {
+            if (details == null) return;
+            if (!views.ContainsKey(selectedId)) selectedId = -1;
+            BagRecord chosen = null; double sum = 0; int created = 0;
+            if (lastSnapshot != null && lastSnapshot.Bags != null) foreach (var bag in lastSnapshot.Bags) {
+                if (bag == null || bag.State == BagState.Scheduled) continue;
+                sum += bag.WeightKg; created++;
+                if (bag.Id == selectedId) chosen = bag;
+            }
+            details.Render(chosen, heavyThreshold, created == 0 ? 0 : sum/created, created);
+        }
 
         public BeltView Belt { get { return belt; } }
         public ScannerView Scanner { get { return scanner; } }
@@ -113,6 +142,8 @@ namespace AirportBaggageSimulator
             EnsureReady();
             ReleaseAll();
             lastSnapshot = null;
+            selectedId = -1;
+            UpdateDetails();
             belt.ResetView();
             scanner.SetState(false, 0f);
             entry.Set("Criadas 0 / 0", "À espera: 0");
@@ -177,6 +208,7 @@ namespace AirportBaggageSimulator
             PlaceExits(false);
             PlaceExits(true);
             ReleaseUnseen();
+            UpdateDetails();
 
             SimulationMetrics m = snapshot == null ? null : snapshot.Metrics;
             bool isComplete = snapshot != null && snapshot.IsComplete;
@@ -246,6 +278,9 @@ namespace AirportBaggageSimulator
                 view.SetTarget(target, false);
             }
             if (bag.State != BagState.Scanning) view.SetProgress(0f, false);
+            view.Clicked = SelectBag;
+            view.SetWeight(bag.WeightKg, heavyThreshold);
+            view.SetSelected(bag.Id == selectedId);
             view.Stamp = stamp;
             return view;
         }
@@ -275,7 +310,11 @@ namespace AirportBaggageSimulator
         public void Animate(float dt)
         {
             if (pool == null) return;
-            if (RefreshSize() && lastSnapshot != null) Render(lastSnapshot);
+            if (RefreshSize() && lastSnapshot != null) {
+                Render(lastSnapshot);
+                if (!running) { foreach (var view in active) view.Freeze(); belt.Freeze(); }
+            }
+            if (!running) return;
             for (int i = 0; i < active.Count; i++) active[i].Animate(dt);
             belt.Animate(dt);
             scanner.Animate(dt);
