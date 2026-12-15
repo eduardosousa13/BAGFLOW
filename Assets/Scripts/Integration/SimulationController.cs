@@ -24,6 +24,10 @@ namespace AirportBaggageSimulator
         // Local composition hooks, not replacements for the shared engine/view contracts.
         // Export completion can be connected by M4 without misusing ShowError for a success message.
         public event Action<string> ExportCompleted;
+        public event Action<SimulationConfig> ConfigurationAccepted;
+        public event Action<bool> PlaybackStateChanged;
+        public bool IsRunning { get { return session != null && session.IsRunning; } }
+        public SimulationConfig AcceptedConfiguration { get { return session != null && session.IsInitialized ? session.Configuration : null; } }
 
         private void Awake()
         {
@@ -67,7 +71,7 @@ namespace AirportBaggageSimulator
 
         public void NotifyExportCompleted(string path) { ExportCompleted?.Invoke(path); }
         private void OnEnable() { Subscribe(); }
-        private void OnDisable() { session?.Pause(); controls?.SetRunning(false); Unsubscribe(); }
+        private void OnDisable() { session?.Pause(); controls?.SetRunning(false); PlaybackStateChanged?.Invoke(false); Unsubscribe(); }
 
         private void Subscribe()
         {
@@ -96,13 +100,13 @@ namespace AirportBaggageSimulator
         {
             try { SimulationConfiguration.Validate(config); }
             catch (Exception error) { controls?.ShowValidationError(error.Message); return; }
-            Execute(() => { RequireReady(); session.Start(config); world?.ResetView(); Render(); });
+            Execute(() => { RequireReady(); session.Start(config); ConfigurationAccepted?.Invoke(session.Configuration); world?.ResetView(); Render(); });
         }
         private void PauseSimulation() { Execute(() => { RequireReady(); session.Pause(); }); }
         private void ResumeSimulation() { Execute(() => { RequireReady(); session.Resume(); }); }
         private void ResetSimulation()
         {
-            Execute(() => { RequireReady(); session.Reset(); if (session.IsInitialized) { world?.ResetView(); Render(); } });
+            Execute(() => { RequireReady(); session.Reset(); if (session.IsInitialized) { ConfigurationAccepted?.Invoke(session.Configuration); world?.ResetView(); Render(); } });
         }
         private void SetPlaybackSpeed(double speed) { Execute(() => { RequireReady(); session.SetPlaybackSpeed(speed); }); }
         private void Update() { Advance(Time.unscaledDeltaTime); }
@@ -126,7 +130,7 @@ namespace AirportBaggageSimulator
             {
                 RequireReady();
                 if (!session.IsInitialized || !engine.IsComplete) throw new InvalidOperationException("Complete a simulation before exporting.");
-                if (exporter == null) throw new InvalidOperationException("M5 exporter adapter is not connected; the shared export contract is pending.");
+                if (exporter == null) throw new InvalidOperationException("M5 exporter adapter is not connected.");
                 // Contract records contain only scalar/string fields. Always detach before external code.
                 exporter(session.Configuration, CopyRecords(engine.GetBagRecords()), CopyRecords(engine.GetEventRecords()));
             });
@@ -149,7 +153,7 @@ namespace AirportBaggageSimulator
         {
             try { action(); }
             catch (Exception error) { session?.Pause(); Report(error); }
-            finally { controls?.SetRunning(session != null && session.IsRunning); }
+            finally { controls?.SetRunning(IsRunning); PlaybackStateChanged?.Invoke(IsRunning); }
         }
         private void Report(Exception error)
         {

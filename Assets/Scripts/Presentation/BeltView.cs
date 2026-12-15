@@ -68,6 +68,8 @@ namespace AirportBaggageSimulator
             blockedLabel.gameObject.SetActive(blocked);
         }
 
+        public void Freeze() { displayOffset = TargetOffset; LayoutStripes(); }
+
         public void Animate(float dt)
         {
             if (Mathf.Abs(TargetOffset - displayOffset) > 0.0005f)

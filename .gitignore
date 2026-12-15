@@ -117,3 +117,6 @@ InitTestScene*.unity*
 .DS_Store
 __pycache__/
 *.pyc
+
+# Local recovery scenes preserved after an Editor crash
+/.local-recovery/

@@ -1,0 +1,923 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="150" result="Passed" total="150" passed="150" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 22:17:57Z" end-time="2026-12-15 22:18:52Z" duration="55.7044482">
+  <test-suite type="TestSuite" id="1000" name="BAGFLOW" fullname="BAGFLOW" runstate="Runnable" testcasecount="150" result="Passed" start-time="2026-12-15 22:17:57Z" end-time="2026-12-15 22:18:52Z" duration="55.704448" total="150" passed="150" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1056" name="BAGFLOW.EditModeTests.dll" fullname="/Users/eduardo04ssousa/Documents/ISCTE-IUL IGE/4ºAno/1ºSemestre/Processamento de Informação (PI)/BAGFLOW/Library/ScriptAssemblies/BAGFLOW.EditModeTests.dll" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.290084" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77016" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1057" name="AirportBaggageSimulator" fullname="AirportBaggageSimulator" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.286357" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1058" name="Tests" fullname="AirportBaggageSimulator.Tests" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.282400" total="48" passed="48" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1029" name="ProbabilityTests" fullname="AirportBaggageSimulator.Tests.ProbabilityTests" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:48Z" duration="2.366191" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1055" name="AuxiliaryArrivalHasItsOwnExponentialLaw" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.AuxiliaryArrivalHasItsOwnExponentialLaw" methodname="AuxiliaryArrivalHasItsOwnExponentialLaw" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="227029874" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.156092" asserts="0">
+              <properties />
+              <output><![CDATA[n=100000; mean=4.98986574435794 (theory 5); variance=24.646986060702638 (theory 25)
+]]></output>
+            </test-case>
+            <test-case id="1048" name="BernoulliExtremesAndInvalidProbabilities" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.BernoulliExtremesAndInvalidProbabilities" methodname="BernoulliExtremesAndInvalidProbabilities" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="694645688" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.004667" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1047" name="BinomialIsSumOfActualIndependentBernoulliTrials" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.BinomialIsSumOfActualIndependentBernoulliTrials" methodname="BinomialIsSumOfActualIndependentBernoulliTrials" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="795620641" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.045666" asserts="0">
+              <properties />
+              <output><![CDATA[n=10000; mean=4.7586000000000093 (theory 4.8); variance=4.2803540754075415 (theory 4.416)
+]]></output>
+            </test-case>
+            <test-case id="1052" name="ConsumingOneStreamDoesNotMoveAnyOtherStream" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ConsumingOneStreamDoesNotMoveAnyOtherStream" methodname="ConsumingOneStreamDoesNotMoveAnyOtherStream" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="116120133" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.000894" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1036" name="ExponentialBoundsAndMoments" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ExponentialBoundsAndMoments" methodname="ExponentialBoundsAndMoments" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1608619792" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.381798" asserts="0">
+              <properties />
+              <output><![CDATA[n=100000; mean=7.9730674400559112 (theory 8); variance=63.159358361862509 (theory 64)
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1041" name="ExponentialRejectsInvalidRates" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ExponentialRejectsInvalidRates" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.006771" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1037" name="ExponentialRejectsInvalidRates(0)" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ExponentialRejectsInvalidRates(0)" methodname="ExponentialRejectsInvalidRates" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1958459440" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.000319" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1038" name="ExponentialRejectsInvalidRates(-1)" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ExponentialRejectsInvalidRates(-1)" methodname="ExponentialRejectsInvalidRates" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="642075754" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.000054" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1039" name="ExponentialRejectsInvalidRates(double.NaN)" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ExponentialRejectsInvalidRates(double.NaN)" methodname="ExponentialRejectsInvalidRates" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1479934197" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.000054" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1040" name="ExponentialRejectsInvalidRates(double.PositiveInfinity)" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ExponentialRejectsInvalidRates(double.PositiveInfinity)" methodname="ExponentialRejectsInvalidRates" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1302004783" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.000045" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1045" name="ExtremeTruncationFailsExplicitlyAndTerminates" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ExtremeTruncationFailsExplicitlyAndTerminates" methodname="ExtremeTruncationFailsExplicitlyAndTerminates" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1931866446" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.007588" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1043" name="NarrowTruncationSucceedsWithoutEndpointMass" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.NarrowTruncationSucceedsWithoutEndpointMass" methodname="NarrowTruncationSucceedsWithoutEndpointMass" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="990459851" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.006217" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1046" name="NormalRejectsInvalidParameters" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.NormalRejectsInvalidParameters" methodname="NormalRejectsInvalidParameters" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="2021027259" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:46Z" duration="0.000555" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1049" name="PoissonCountsUseOnlyIncreasingExponentialArrivalTimes" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.PoissonCountsUseOnlyIncreasingExponentialArrivalTimes" methodname="PoissonCountsUseOnlyIncreasingExponentialArrivalTimes" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="692297955" result="Passed" start-time="2026-12-15 22:16:46Z" end-time="2026-12-15 22:16:47Z" duration="0.290426" asserts="0">
+              <properties />
+              <output><![CDATA[n=10000; mean=5.9877999999999876 (theory 6); variance=5.822433403340332 (theory 6)
+]]></output>
+            </test-case>
+            <test-case id="1051" name="SameSeedReproducesEveryTransformAndStream" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.SameSeedReproducesEveryTransformAndStream" methodname="SameSeedReproducesEveryTransformAndStream" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="367807541" result="Passed" start-time="2026-12-15 22:16:47Z" end-time="2026-12-15 22:16:47Z" duration="0.130809" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1054" name="SeedsAndDomainsProduceDifferentSequences" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.SeedsAndDomainsProduceDifferentSequences" methodname="SeedsAndDomainsProduceDifferentSequences" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1220379273" result="Passed" start-time="2026-12-15 22:16:47Z" end-time="2026-12-15 22:16:47Z" duration="0.002855" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1053" name="StableSeedDerivationHasKnownFirstArrival" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.StableSeedDerivationHasKnownFirstArrival" methodname="StableSeedDerivationHasKnownFirstArrival" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="413663319" result="Passed" start-time="2026-12-15 22:16:47Z" end-time="2026-12-15 22:16:47Z" duration="0.000171" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1044" name="TailTruncationKeepsConditionalNormalMoments" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TailTruncationKeepsConditionalNormalMoments" methodname="TailTruncationKeepsConditionalNormalMoments" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1791022346" result="Passed" start-time="2026-12-15 22:16:47Z" end-time="2026-12-15 22:16:47Z" duration="0.069047" asserts="0">
+              <properties />
+              <output><![CDATA[n=10000; mean=2.3178239195614263 (theory 2.3158213267437833); variance=0.061998599549177358 (theory 0.061520779574485651)
+]]></output>
+            </test-case>
+            <test-case id="1030" name="TriangularBoundsAndMoments" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TriangularBoundsAndMoments" methodname="TriangularBoundsAndMoments" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="463029390" result="Passed" start-time="2026-12-15 22:16:47Z" end-time="2026-12-15 22:16:48Z" duration="0.549721" asserts="0">
+              <properties />
+              <output><![CDATA[n=100000; mean=9.3378083690215838 (theory 9.3333333333333339); variance=2.058434626269138 (theory 2.0555555555555554)
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1034" name="TriangularDegenerateModes" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TriangularDegenerateModes" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:48Z" duration="0.114770" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1031" name="TriangularDegenerateModes(6,6,13)" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TriangularDegenerateModes(6,6,13)" methodname="TriangularDegenerateModes" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="414407704" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:48Z" duration="0.024545" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1032" name="TriangularDegenerateModes(6,13,13)" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TriangularDegenerateModes(6,13,13)" methodname="TriangularDegenerateModes" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1953018368" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:48Z" duration="0.049771" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1033" name="TriangularDegenerateModes(6,6,6)" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TriangularDegenerateModes(6,6,6)" methodname="TriangularDegenerateModes" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1078289271" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:48Z" duration="0.023321" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1035" name="TriangularRejectsInvalidParameters" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TriangularRejectsInvalidParameters" methodname="TriangularRejectsInvalidParameters" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="1127360972" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:48Z" duration="0.001276" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1042" name="TruncatedNormalBoundsAndMoments" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.TruncatedNormalBoundsAndMoments" methodname="TruncatedNormalBoundsAndMoments" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="890531338" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:48Z" duration="0.574440" asserts="0">
+              <properties />
+              <output><![CDATA[n=100000; mean=18.003761550933994 (theory 18.004629209507574); variance=15.791764424308832 (theory 15.845472744238233)
+]]></output>
+            </test-case>
+            <test-case id="1050" name="ZeroPoissonRateSchedulesNothingAndDoesNotConsumeStream" fullname="AirportBaggageSimulator.Tests.ProbabilityTests.ZeroPoissonRateSchedulesNothingAndDoesNotConsumeStream" methodname="ZeroPoissonRateSchedulesNothingAndDoesNotConsumeStream" classname="AirportBaggageSimulator.Tests.ProbabilityTests" runstate="Runnable" seed="165596924" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:48Z" duration="0.001014" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1001" name="SimulationIntegrationTests" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.266810" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1025" name="BindingBeforeAwakeSurvivesActivationAndRebindingRemovesOldControls" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.BindingBeforeAwakeSurvivesActivationAndRebindingRemovesOldControls" methodname="BindingBeforeAwakeSurvivesActivationAndRebindingRemovesOldControls" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1252530241" result="Passed" start-time="2026-12-15 22:16:48Z" end-time="2026-12-15 22:16:56Z" duration="7.793044" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="ControllerWiresEventsAndExportsDetachedCopies" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.ControllerWiresEventsAndExportsDetachedCopies" methodname="ControllerWiresEventsAndExportsDetachedCopies" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1301251710" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.004320" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1009" name="FrameBudgetKeepsBacklogAndCompletionStopsStepping" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.FrameBudgetKeepsBacklogAndCompletionStopsStepping" methodname="FrameBudgetKeepsBacklogAndCompletionStopsStepping" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="153540120" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.002883" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1019" name="InvalidClockAfterStepStillStopsWithReusedSnapshots" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.InvalidClockAfterStepStillStopsWithReusedSnapshots" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.009037" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1015" name="InvalidClockAfterStepStillStopsWithReusedSnapshots(double.NaN)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.InvalidClockAfterStepStillStopsWithReusedSnapshots(double.NaN)" methodname="InvalidClockAfterStepStillStopsWithReusedSnapshots" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="951702291" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.001117" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1016" name="InvalidClockAfterStepStillStopsWithReusedSnapshots(double.PositiveInfinity)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.InvalidClockAfterStepStillStopsWithReusedSnapshots(double.PositiveInfinity)" methodname="InvalidClockAfterStepStillStopsWithReusedSnapshots" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1790463156" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000110" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1017" name="InvalidClockAfterStepStillStopsWithReusedSnapshots(double.NegativeInfinity)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.InvalidClockAfterStepStillStopsWithReusedSnapshots(double.NegativeInfinity)" methodname="InvalidClockAfterStepStillStopsWithReusedSnapshots" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1959358704" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000096" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1018" name="InvalidClockAfterStepStillStopsWithReusedSnapshots(-1)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.InvalidClockAfterStepStillStopsWithReusedSnapshots(-1)" methodname="InvalidClockAfterStepStillStopsWithReusedSnapshots" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1897460280" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000097" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1020" name="InvalidConfigurationIsRejectedBeforeEngineInitialization" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.InvalidConfigurationIsRejectedBeforeEngineInitialization" methodname="InvalidConfigurationIsRejectedBeforeEngineInitialization" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1132577380" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.001741" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1022" name="InvalidPlaybackAndFrameValuesAreRejected" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.InvalidPlaybackAndFrameValuesAreRejected" methodname="InvalidPlaybackAndFrameValuesAreRejected" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1758362819" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000417" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1028" name="MainSceneContainsControllerAndPreservesCameraAndLight" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.MainSceneContainsControllerAndPreservesCameraAndLight" methodname="MainSceneContainsControllerAndPreservesCameraAndLight" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="497015175" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.073529" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1026" name="MainSimulationIsTheFirstEnabledBuildScene" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.MainSimulationIsTheFirstEnabledBuildScene" methodname="MainSimulationIsTheFirstEnabledBuildScene" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1635671078" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000587" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1027" name="MissingEngineProducesClearErrorAndCanBeBoundLater" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.MissingEngineProducesClearErrorAndCanBeBoundLater" methodname="MissingEngineProducesClearErrorAndCanBeBoundLater" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="466201878" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000544" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1010" name="MultipleTicksReuseSnapshotsAndIdleFramesDoNotRequestCopies" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.MultipleTicksReuseSnapshotsAndIdleFramesDoNotRequestCopies" methodname="MultipleTicksReuseSnapshotsAndIdleFramesDoNotRequestCopies" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="106773434" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000470" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1014" name="NonFiniteClockBeforeFirstTickStopsWithoutStepping" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.NonFiniteClockBeforeFirstTickStopsWithoutStepping" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.008110" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1011" name="NonFiniteClockBeforeFirstTickStopsWithoutStepping(double.NaN)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.NonFiniteClockBeforeFirstTickStopsWithoutStepping(double.NaN)" methodname="NonFiniteClockBeforeFirstTickStopsWithoutStepping" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="203051295" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000316" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1012" name="NonFiniteClockBeforeFirstTickStopsWithoutStepping(double.PositiveInfinity)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.NonFiniteClockBeforeFirstTickStopsWithoutStepping(double.PositiveInfinity)" methodname="NonFiniteClockBeforeFirstTickStopsWithoutStepping" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="303062385" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000104" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1013" name="NonFiniteClockBeforeFirstTickStopsWithoutStepping(double.NegativeInfinity)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.NonFiniteClockBeforeFirstTickStopsWithoutStepping(double.NegativeInfinity)" methodname="NonFiniteClockBeforeFirstTickStopsWithoutStepping" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1030990741" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000090" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1003" name="PauseConsumesNeitherTicksNorRandomNumbers" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.PauseConsumesNeitherTicksNorRandomNumbers" methodname="PauseConsumesNeitherTicksNorRandomNumbers" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1408060327" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000243" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1008" name="PlaybackAndFramePartitionKeepTheSameLogicalDraws" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.PlaybackAndFramePartitionKeepTheSameLogicalDraws" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.005198" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="PlaybackAndFramePartitionKeepTheSameLogicalDraws(1)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.PlaybackAndFramePartitionKeepTheSameLogicalDraws(1)" methodname="PlaybackAndFramePartitionKeepTheSameLogicalDraws" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1209020607" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.001512" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1005" name="PlaybackAndFramePartitionKeepTheSameLogicalDraws(5)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.PlaybackAndFramePartitionKeepTheSameLogicalDraws(5)" methodname="PlaybackAndFramePartitionKeepTheSameLogicalDraws" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1319689712" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000313" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1006" name="PlaybackAndFramePartitionKeepTheSameLogicalDraws(10)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.PlaybackAndFramePartitionKeepTheSameLogicalDraws(10)" methodname="PlaybackAndFramePartitionKeepTheSameLogicalDraws" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1447732758" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000296" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1007" name="PlaybackAndFramePartitionKeepTheSameLogicalDraws(20)" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.PlaybackAndFramePartitionKeepTheSameLogicalDraws(20)" methodname="PlaybackAndFramePartitionKeepTheSameLogicalDraws" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="749997949" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:16:56Z" duration="0.000295" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1024" name="RealPlayModeLifecyclePausesAndUnsubscribesWithoutDuplicates" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.RealPlayModeLifecyclePausesAndUnsubscribesWithoutDuplicates" methodname="RealPlayModeLifecyclePausesAndUnsubscribesWithoutDuplicates" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="2005381333" result="Passed" start-time="2026-12-15 22:16:56Z" end-time="2026-12-15 22:17:02Z" duration="6.325630" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="ResetRebuildsProviderAndPreservesOriginalConfig" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.ResetRebuildsProviderAndPreservesOriginalConfig" methodname="ResetRebuildsProviderAndPreservesOriginalConfig" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="2043469637" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.005444" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1021" name="StalledClockAndMaximumDurationStopWithExplicitError" fullname="AirportBaggageSimulator.Tests.SimulationIntegrationTests.StalledClockAndMaximumDurationStopWithExplicitError" methodname="StalledClockAndMaximumDurationStopWithExplicitError" classname="AirportBaggageSimulator.Tests.SimulationIntegrationTests" runstate="Runnable" seed="1136683976" result="Passed" start-time="2026-12-15 22:17:03Z" end-time="2026-12-15 22:17:03Z" duration="0.002088" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1081" name="BAGFLOW.ExportTests.dll" fullname="/Users/eduardo04ssousa/Documents/ISCTE-IUL IGE/4ºAno/1ºSemestre/Processamento de Informação (PI)/BAGFLOW/Library/ScriptAssemblies/BAGFLOW.ExportTests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.816869" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77016" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1082" name="AirportBaggageSimulator" fullname="AirportBaggageSimulator" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.286357" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1083" name="Tests" fullname="AirportBaggageSimulator.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.282400" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1059" name="ExportTests" fullname="AirportBaggageSimulator.Tests.ExportTests" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.805386" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1080" name="AdapterExportsThroughBindExporterAndNotifiesCompletion" fullname="AirportBaggageSimulator.Tests.ExportTests.AdapterExportsThroughBindExporterAndNotifiesCompletion" methodname="AdapterExportsThroughBindExporterAndNotifiesCompletion" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="276517187" result="Passed" start-time="2026-12-15 22:17:03Z" end-time="2026-12-15 22:17:09Z" duration="6.395245" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[BAGFLOW export: 4 bags, 29 events -> /var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_adapter_3f57cf13a6db432e9f14d40f4ddd87a9/bagflow_20261215_221709_seed9_n4
+BAGFLOW export: 4 bags, 29 events -> /var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_adapter_3f57cf13a6db432e9f14d40f4ddd87a9/bagflow_20261215_221709_seed9_n4_2
+]]></output>
+            </test-case>
+            <test-case id="1079" name="BatchRunsAreIndependentReproducibleAndConsistent" fullname="AirportBaggageSimulator.Tests.ExportTests.BatchRunsAreIndependentReproducibleAndConsistent" methodname="BatchRunsAreIndependentReproducibleAndConsistent" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="558431777" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.032894" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1070" name="ConfigJsonIsValidAndContainsEveryParameterAndTheSeed" fullname="AirportBaggageSimulator.Tests.ExportTests.ConfigJsonIsValidAndContainsEveryParameterAndTheSeed" methodname="ConfigJsonIsValidAndContainsEveryParameterAndTheSeed" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1823870403" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.004749" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1072" name="ExistingResultsAreNeverReplacedSilently" fullname="AirportBaggageSimulator.Tests.ExportTests.ExistingResultsAreNeverReplacedSilently" methodname="ExistingResultsAreNeverReplacedSilently" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="700722079" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.011315" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1077" name="FailedPublicationRestoresOriginalsAndRemovesNewFiles" fullname="AirportBaggageSimulator.Tests.ExportTests.FailedPublicationRestoresOriginalsAndRemovesNewFiles" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.038191" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1073" name="FailedPublicationRestoresOriginalsAndRemovesNewFiles(1,True)" fullname="AirportBaggageSimulator.Tests.ExportTests.FailedPublicationRestoresOriginalsAndRemovesNewFiles(1,True)" methodname="FailedPublicationRestoresOriginalsAndRemovesNewFiles" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1914487786" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.010325" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1074" name="FailedPublicationRestoresOriginalsAndRemovesNewFiles(2,True)" fullname="AirportBaggageSimulator.Tests.ExportTests.FailedPublicationRestoresOriginalsAndRemovesNewFiles(2,True)" methodname="FailedPublicationRestoresOriginalsAndRemovesNewFiles" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="866214410" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.009939" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1075" name="FailedPublicationRestoresOriginalsAndRemovesNewFiles(1,False)" fullname="AirportBaggageSimulator.Tests.ExportTests.FailedPublicationRestoresOriginalsAndRemovesNewFiles(1,False)" methodname="FailedPublicationRestoresOriginalsAndRemovesNewFiles" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1360013532" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.005104" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1076" name="FailedPublicationRestoresOriginalsAndRemovesNewFiles(2,False)" fullname="AirportBaggageSimulator.Tests.ExportTests.FailedPublicationRestoresOriginalsAndRemovesNewFiles(2,False)" methodname="FailedPublicationRestoresOriginalsAndRemovesNewFiles" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1670207940" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.005147" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1060" name="HeadersMatchTheContract" fullname="AirportBaggageSimulator.Tests.ExportTests.HeadersMatchTheContract" methodname="HeadersMatchTheContract" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="133682294" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.000728" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1078" name="IoAndInputErrorsAreReportedWithoutPartialOutput" fullname="AirportBaggageSimulator.Tests.ExportTests.IoAndInputErrorsAreReportedWithoutPartialOutput" methodname="IoAndInputErrorsAreReportedWithoutPartialOutput" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1318936204" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.002312" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1069" name="JsonStringsAreEscaped" fullname="AirportBaggageSimulator.Tests.ExportTests.JsonStringsAreEscaped" methodname="JsonStringsAreEscaped" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="872053039" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.000641" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1062" name="MissingValuesAreEmptyFields" fullname="AirportBaggageSimulator.Tests.ExportTests.MissingValuesAreEmptyFields" methodname="MissingValuesAreEmptyFields" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="757989207" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.000995" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1068" name="NonFiniteValuesAreRejected" fullname="AirportBaggageSimulator.Tests.ExportTests.NonFiniteValuesAreRejected" methodname="NonFiniteValuesAreRejected" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1124691485" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.000822" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1066" name="NumbersIgnoreTheSystemCulture" fullname="AirportBaggageSimulator.Tests.ExportTests.NumbersIgnoreTheSystemCulture" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.012788" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1063" name="NumbersIgnoreTheSystemCulture(&quot;pt-PT&quot;)" fullname="AirportBaggageSimulator.Tests.ExportTests.NumbersIgnoreTheSystemCulture(&quot;pt-PT&quot;)" methodname="NumbersIgnoreTheSystemCulture" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1581786752" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.004060" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1064" name="NumbersIgnoreTheSystemCulture(&quot;de-DE&quot;)" fullname="AirportBaggageSimulator.Tests.ExportTests.NumbersIgnoreTheSystemCulture(&quot;de-DE&quot;)" methodname="NumbersIgnoreTheSystemCulture" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="90390713" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.001953" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1065" name="NumbersIgnoreTheSystemCulture(&quot;fr-FR&quot;)" fullname="AirportBaggageSimulator.Tests.ExportTests.NumbersIgnoreTheSystemCulture(&quot;fr-FR&quot;)" methodname="NumbersIgnoreTheSystemCulture" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1395035014" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.002300" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1067" name="RawSamplesRoundTripExactly" fullname="AirportBaggageSimulator.Tests.ExportTests.RawSamplesRoundTripExactly" methodname="RawSamplesRoundTripExactly" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="481077791" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.392056" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1071" name="RealEngineExportIsConsistentWithTheEngine" fullname="AirportBaggageSimulator.Tests.ExportTests.RealEngineExportIsConsistentWithTheEngine" methodname="RealEngineExportIsConsistentWithTheEngine" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1276730084" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.025687" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1061" name="TextFieldsAreEscapedPerRfc4180" fullname="AirportBaggageSimulator.Tests.ExportTests.TextFieldsAreEscapedPerRfc4180" methodname="TextFieldsAreEscapedPerRfc4180" classname="AirportBaggageSimulator.Tests.ExportTests" runstate="Runnable" seed="1935891589" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:09Z" duration="0.000655" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1089" name="BAGFLOW.FinalIntegrationTests.dll" fullname="/Users/eduardo04ssousa/Documents/ISCTE-IUL IGE/4ºAno/1ºSemestre/Processamento de Informação (PI)/BAGFLOW/Library/ScriptAssemblies/BAGFLOW.FinalIntegrationTests.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 22:17:39Z" end-time="2026-12-15 22:17:40Z" duration="0.664162" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77016" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1090" name="AirportBaggageSimulator" fullname="AirportBaggageSimulator" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.286357" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1091" name="Tests" fullname="AirportBaggageSimulator.Tests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.282400" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1084" name="FinalSceneIntegrationTests" fullname="AirportBaggageSimulator.Tests.FinalSceneIntegrationTests" classname="AirportBaggageSimulator.Tests.FinalSceneIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 22:17:17Z" end-time="2026-12-15 22:17:33Z" duration="15.747546" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1086" name="MainSceneRealControlsRunPauseResetReplayAndExportFor1_60_500" fullname="AirportBaggageSimulator.Tests.FinalSceneIntegrationTests.MainSceneRealControlsRunPauseResetReplayAndExportFor1_60_500" methodname="MainSceneRealControlsRunPauseResetReplayAndExportFor1_60_500" classname="AirportBaggageSimulator.Tests.FinalSceneIntegrationTests" runstate="Runnable" seed="1759873696" result="Passed" start-time="2026-12-15 22:17:09Z" end-time="2026-12-15 22:17:33Z" duration="23.171457" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+BAGFLOW export: 1 bags, 8 events -> /var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_final_9f50316e4de54a268372a2c8ab55d447/bagflow_20261215_221717_seed42_n1
+FINAL_RUN N=1 approved=1 flagged=0 blockages=0 logicalSeconds=25.4 export=/var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_final_9f50316e4de54a268372a2c8ab55d447/bagflow_20261215_221717_seed42_n1
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+BAGFLOW export: 60 bags, 436 events -> /var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_final_9f50316e4de54a268372a2c8ab55d447/bagflow_20261215_221718_seed42_n60
+FINAL_RUN N=60 approved=56 flagged=4 blockages=5 logicalSeconds=499.5 export=/var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_final_9f50316e4de54a268372a2c8ab55d447/bagflow_20261215_221718_seed42_n60
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+BAGFLOW export: 500 bags, 3589 events -> /var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_final_9f50316e4de54a268372a2c8ab55d447/bagflow_20261215_221725_seed42_n500
+FINAL_RUN N=500 approved=472 flagged=28 blockages=30 logicalSeconds=4074.5 export=/var/folders/9r/mmd1wjpd3yq4sggd7rgdv61h0000gn/T/bagflow_final_9f50316e4de54a268372a2c8ab55d447/bagflow_20261215_221725_seed42_n500
+]]></output>
+            </test-case>
+            <test-case id="1085" name="SavedMainSceneHasOnePrefabCompositionAndExporterWithExplicitReferences" fullname="AirportBaggageSimulator.Tests.FinalSceneIntegrationTests.SavedMainSceneHasOnePrefabCompositionAndExporterWithExplicitReferences" methodname="SavedMainSceneHasOnePrefabCompositionAndExporterWithExplicitReferences" classname="AirportBaggageSimulator.Tests.FinalSceneIntegrationTests" runstate="Runnable" seed="1668655349" result="Passed" start-time="2026-12-15 22:17:33Z" end-time="2026-12-15 22:17:33Z" duration="0.041630" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1087" name="SandboxKeyboardTests" fullname="AirportBaggageSimulator.Tests.SandboxKeyboardTests" classname="AirportBaggageSimulator.Tests.SandboxKeyboardTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-15 22:17:39Z" end-time="2026-12-15 22:17:40Z" duration="0.544260" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1088" name="SandboxShortcutsRespectTextAndOtherKeyboardControls" fullname="AirportBaggageSimulator.Tests.SandboxKeyboardTests.SandboxShortcutsRespectTextAndOtherKeyboardControls" methodname="SandboxShortcutsRespectTextAndOtherKeyboardControls" classname="AirportBaggageSimulator.Tests.SandboxKeyboardTests" runstate="Runnable" seed="2084576221" result="Passed" start-time="2026-12-15 22:17:33Z" end-time="2026-12-15 22:17:40Z" duration="7.197924" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1127" name="BAGFLOW.PresentationTests.dll" fullname="/Users/eduardo04ssousa/Documents/ISCTE-IUL IGE/4ºAno/1ºSemestre/Processamento de Informação (PI)/BAGFLOW/Library/ScriptAssemblies/BAGFLOW.PresentationTests.dll" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:41Z" duration="1.541728" total="32" passed="32" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77016" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1128" name="AirportBaggageSimulator" fullname="AirportBaggageSimulator" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.286357" total="32" passed="32" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1129" name="Tests" fullname="AirportBaggageSimulator.Tests" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-12-15 22:17:02Z" end-time="2026-12-15 22:17:03Z" duration="0.282400" total="32" passed="32" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1092" name="PresentationViewTests" fullname="AirportBaggageSimulator.Tests.PresentationViewTests" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:41Z" duration="1.286157" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1110" name="AnimationMovesViewsTowardTargetsAndStops" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.AnimationMovesViewsTowardTargetsAndStops" methodname="AnimationMovesViewsTowardTargetsAndStops" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="537758896" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.077545" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1098" name="ApprovedAndFlaggedUseDistinctColoursAndLanes" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ApprovedAndFlaggedUseDistinctColoursAndLanes" methodname="ApprovedAndFlaggedUseDistinctColoursAndLanes" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="701710023" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.060160" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1103" name="BlockageFreezesBeltAndBagsThenResumes" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.BlockageFreezesBeltAndBagsThenResumes" methodname="BlockageFreezesBeltAndBagsThenResumes" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1900589917" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.034488" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1113" name="DashboardErrorsAndNoticesAreVisibleThenExpire" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.DashboardErrorsAndNoticesAreVisibleThenExpire" methodname="DashboardErrorsAndNoticesAreVisibleThenExpire" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1729875556" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.034273" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1114" name="DashboardFormatsClock" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.DashboardFormatsClock" methodname="DashboardFormatsClock" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="872891847" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.052397" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1112" name="DashboardScannerAndStatusFollowSnapshot" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.DashboardScannerAndStatusFollowSnapshot" methodname="DashboardScannerAndStatusFollowSnapshot" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1794972039" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.036973" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1111" name="DashboardShowsEngineMetricsWithoutRecomputing" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.DashboardShowsEngineMetricsWithoutRecomputing" methodname="DashboardShowsEngineMetricsWithoutRecomputing" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="362584773" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.034698" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1115" name="DefaultFormMatchesContractDefaultsExactly" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.DefaultFormMatchesContractDefaultsExactly" methodname="DefaultFormMatchesContractDefaultsExactly" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1324557729" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.055007" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1109" name="EveryScenarioKeepsBagsInsideTheWorld" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.EveryScenarioKeepsBagsInsideTheWorld" methodname="EveryScenarioKeepsBagsInsideTheWorld" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="806769059" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:40Z" duration="0.122846" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1099" name="ExitLanesKeepOnlyTheNewestCompletions" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ExitLanesKeepOnlyTheNewestCompletions" methodname="ExitLanesKeepOnlyTheNewestCompletions" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1288491906" result="Passed" start-time="2026-12-15 22:17:40Z" end-time="2026-12-15 22:17:41Z" duration="0.035604" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1119" name="ExportResultAndAdvancedPanelAreToggleable" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ExportResultAndAdvancedPanelAreToggleable" methodname="ExportResultAndAdvancedPanelAreToggleable" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="321902423" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.049127" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1096" name="OverflowOfTheQueueIsReportedNotDrawn" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.OverflowOfTheQueueIsReportedNotDrawn" methodname="OverflowOfTheQueueIsReportedNotDrawn" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="780630175" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.038057" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1118" name="PauseResumeResetSpeedAndExportEmitContractEvents" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.PauseResumeResetSpeedAndExportEmitContractEvents" methodname="PauseResumeResetSpeedAndExportEmitContractEvents" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1298389297" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.035486" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1100" name="QueueFollowsEngineFifoPositionAndShiftsWhenHeadStartsScanning" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.QueueFollowsEngineFifoPositionAndShiftsWhenHeadStartsScanning" methodname="QueueFollowsEngineFifoPositionAndShiftsWhenHeadStartsScanning" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="18040112" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.036094" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1104" name="ResetRewindsBeltClockWithoutNegativeMotion" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ResetRewindsBeltClockWithoutNegativeMotion" methodname="ResetRewindsBeltClockWithoutNegativeMotion" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="2047183385" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.046621" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1097" name="SameBagKeepsItsViewAcrossStateTransitions" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.SameBagKeepsItsViewAcrossStateTransitions" methodname="SameBagKeepsItsViewAcrossStateTransitions" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1279509182" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.031627" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1108" name="ScalesToLargeRunsWithBoundedVisuals" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ScalesToLargeRunsWithBoundedVisuals" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.193279" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1105" name="ScalesToLargeRunsWithBoundedVisuals(1,1)" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ScalesToLargeRunsWithBoundedVisuals(1,1)" methodname="ScalesToLargeRunsWithBoundedVisuals" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1838743784" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.033202" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1106" name="ScalesToLargeRunsWithBoundedVisuals(60,7)" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ScalesToLargeRunsWithBoundedVisuals(60,7)" methodname="ScalesToLargeRunsWithBoundedVisuals" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="129415015" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.086942" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1107" name="ScalesToLargeRunsWithBoundedVisuals(500,8)" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ScalesToLargeRunsWithBoundedVisuals(500,8)" methodname="ScalesToLargeRunsWithBoundedVisuals" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="769415786" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.047955" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1101" name="ScannerShowsBusyWithProgressThenFree" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ScannerShowsBusyWithProgressThenFree" methodname="ScannerShowsBusyWithProgressThenFree" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="988191037" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.030654" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1094" name="ScheduledBagsAreNotRendered" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ScheduledBagsAreNotRendered" methodname="ScheduledBagsAreNotRendered" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="964806036" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.048079" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1116" name="StartEmitsConfigurationFromTheForm" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.StartEmitsConfigurationFromTheForm" methodname="StartEmitsConfigurationFromTheForm" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="827791940" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.032350" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1120" name="ThreeContractViewsCanBeDraggedWithoutAmbiguity" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ThreeContractViewsCanBeDraggedWithoutAmbiguity" methodname="ThreeContractViewsCanBeDraggedWithoutAmbiguity" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="45084125" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.035176" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1102" name="TransportingBagIsPlacedByEngineProgress" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.TransportingBagIsPlacedByEngineProgress" methodname="TransportingBagIsPlacedByEngineProgress" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="59601825" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.034036" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1117" name="UnreadableFieldsShowReadableErrorAndDoNotStart" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.UnreadableFieldsShowReadableErrorAndDoNotStart" methodname="UnreadableFieldsShowReadableErrorAndDoNotStart" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1116492669" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.043877" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1095" name="ViewsAreCreatedRemovedAndReusedFromPool" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.ViewsAreCreatedRemovedAndReusedFromPool" methodname="ViewsAreCreatedRemovedAndReusedFromPool" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="1660816039" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.037912" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1093" name="WorldAcceptsNullEmptyAndPartialSnapshots" fullname="AirportBaggageSimulator.Tests.PresentationViewTests.WorldAcceptsNullEmptyAndPartialSnapshots" methodname="WorldAcceptsNullEmptyAndPartialSnapshots" classname="AirportBaggageSimulator.Tests.PresentationViewTests" runstate="Runnable" seed="821762473" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.032629" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1121" name="VisualPolishTests" fullname="AirportBaggageSimulator.Tests.VisualPolishTests" classname="AirportBaggageSimulator.Tests.VisualPolishTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.241479" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1122" name="LayoutUpgradeIsIdempotentAndProfilesStillEmitRealConfigurations" fullname="AirportBaggageSimulator.Tests.VisualPolishTests.LayoutUpgradeIsIdempotentAndProfilesStillEmitRealConfigurations" methodname="LayoutUpgradeIsIdempotentAndProfilesStillEmitRealConfigurations" classname="AirportBaggageSimulator.Tests.VisualPolishTests" runstate="Runnable" seed="926214773" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.059002" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1123" name="MarkerUsesAcceptedConfigurationAndResetIgnoresUnappliedFormEdits" fullname="AirportBaggageSimulator.Tests.VisualPolishTests.MarkerUsesAcceptedConfigurationAndResetIgnoresUnappliedFormEdits" methodname="MarkerUsesAcceptedConfigurationAndResetIgnoresUnappliedFormEdits" classname="AirportBaggageSimulator.Tests.VisualPolishTests" runstate="Runnable" seed="1235730982" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.056963" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1125" name="PausedResizeUpdatesBagTargetsWithoutResumingAnimation" fullname="AirportBaggageSimulator.Tests.VisualPolishTests.PausedResizeUpdatesBagTargetsWithoutResumingAnimation" methodname="PausedResizeUpdatesBagTargetsWithoutResumingAnimation" classname="AirportBaggageSimulator.Tests.VisualPolishTests" runstate="Runnable" seed="319953795" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.029805" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1126" name="PauseFreezesPositionsAndShowsPauseWithoutChangingDomainTime" fullname="AirportBaggageSimulator.Tests.VisualPolishTests.PauseFreezesPositionsAndShowsPauseWithoutChangingDomainTime" methodname="PauseFreezesPositionsAndShowsPauseWithoutChangingDomainTime" classname="AirportBaggageSimulator.Tests.VisualPolishTests" runstate="Runnable" seed="884803748" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.047245" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1124" name="SelectionReadsOnlyVisibleRecordsAndClearsWhenPoolReleasesThem" fullname="AirportBaggageSimulator.Tests.VisualPolishTests.SelectionReadsOnlyVisibleRecordsAndClearsWhenPoolReleasesThem" methodname="SelectionReadsOnlyVisibleRecordsAndClearsWhenPoolReleasesThem" classname="AirportBaggageSimulator.Tests.VisualPolishTests" runstate="Runnable" seed="188098089" result="Passed" start-time="2026-12-15 22:17:41Z" end-time="2026-12-15 22:17:41Z" duration="0.038692" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1147" name="BAGFLOW.RealIntegrationTests.dll" fullname="/Users/eduardo04ssousa/Documents/ISCTE-IUL IGE/4ºAno/1ºSemestre/Processamento de Informação (PI)/BAGFLOW/Library/ScriptAssemblies/BAGFLOW.RealIntegrationTests.dll" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-15 22:17:57Z" end-time="2026-12-15 22:18:28Z" duration="31.117484" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77016" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1148" name="AirportBaggageSimulator" fullname="AirportBaggageSimulator" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-15 22:17:57Z" end-time="2026-12-15 22:18:28Z" duration="31.110496" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1149" name="Tests" fullname="AirportBaggageSimulator.Tests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-15 22:17:57Z" end-time="2026-12-15 22:18:28Z" duration="31.107601" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1130" name="RealEngineIntegrationTests" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-15 22:17:57Z" end-time="2026-12-15 22:18:28Z" duration="31.104690" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1138" name="DirectSessionAndComposedControllerAgreeWithTheSameSeed" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.DirectSessionAndComposedControllerAgreeWithTheSameSeed" methodname="DirectSessionAndComposedControllerAgreeWithTheSameSeed" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="476848766" result="Passed" start-time="2026-12-15 22:17:42Z" end-time="2026-12-15 22:17:42Z" duration="0.263540" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1145" name="ExplicitCompositionBeforeActivationSurvivesAwakeAndStart" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.ExplicitCompositionBeforeActivationSurvivesAwakeAndStart" methodname="ExplicitCompositionBeforeActivationSurvivesAwakeAndStart" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="391284253" result="Passed" start-time="2026-12-15 22:17:42Z" end-time="2026-12-15 22:17:49Z" duration="7.420030" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1143" name="ExportHookReceivesRealFinalCopiesAndReportsIoFailure" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.ExportHookReceivesRealFinalCopiesAndReportsIoFailure" methodname="ExportHookReceivesRealFinalCopiesAndReportsIoFailure" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="1772085207" result="Passed" start-time="2026-12-15 22:17:49Z" end-time="2026-12-15 22:17:49Z" duration="0.006774" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1144" name="MainSceneContainsTheRealCompositionWithoutMissingScripts" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.MainSceneContainsTheRealCompositionWithoutMissingScripts" methodname="MainSceneContainsTheRealCompositionWithoutMissingScripts" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="218150520" result="Passed" start-time="2026-12-15 22:17:49Z" end-time="2026-12-15 22:17:49Z" duration="0.068767" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1146" name="MainSceneStartComposesTheRealEngineAndUpdateConsumesTheRealClock" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.MainSceneStartComposesTheRealEngineAndUpdateConsumesTheRealClock" methodname="MainSceneStartComposesTheRealEngineAndUpdateConsumesTheRealClock" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="1936253014" result="Passed" start-time="2026-12-15 22:17:49Z" end-time="2026-12-15 22:17:58Z" duration="8.425844" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1141" name="RealBlockagesAndIndividualDecisionsRemainConsistent" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealBlockagesAndIndividualDecisionsRemainConsistent" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 22:17:58Z" end-time="2026-12-15 22:17:58Z" duration="0.116047" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1139" name="RealBlockagesAndIndividualDecisionsRemainConsistent(0)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealBlockagesAndIndividualDecisionsRemainConsistent(0)" methodname="RealBlockagesAndIndividualDecisionsRemainConsistent" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="2027157917" result="Passed" start-time="2026-12-15 22:17:58Z" end-time="2026-12-15 22:17:58Z" duration="0.064446" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1140" name="RealBlockagesAndIndividualDecisionsRemainConsistent(1)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealBlockagesAndIndividualDecisionsRemainConsistent(1)" methodname="RealBlockagesAndIndividualDecisionsRemainConsistent" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="163867680" result="Passed" start-time="2026-12-15 22:17:58Z" end-time="2026-12-15 22:17:58Z" duration="0.039095" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1137" name="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 22:17:58Z" end-time="2026-12-15 22:18:28Z" duration="30.193871" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1131" name="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(1,Constant)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(1,Constant)" methodname="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="44096375" result="Passed" start-time="2026-12-15 22:17:58Z" end-time="2026-12-15 22:17:58Z" duration="0.006014" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1132" name="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(60,Constant)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(60,Constant)" methodname="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="549557305" result="Passed" start-time="2026-12-15 22:17:58Z" end-time="2026-12-15 22:17:58Z" duration="0.332532" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1133" name="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(500,Constant)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(500,Constant)" methodname="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="1241549062" result="Passed" start-time="2026-12-15 22:17:58Z" end-time="2026-12-15 22:18:13Z" duration="14.918396" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(1,Exponential)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(1,Exponential)" methodname="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="1487753495" result="Passed" start-time="2026-12-15 22:18:13Z" end-time="2026-12-15 22:18:13Z" duration="0.004281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1135" name="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(60,Exponential)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(60,Exponential)" methodname="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="2129680981" result="Passed" start-time="2026-12-15 22:18:13Z" end-time="2026-12-15 22:18:13Z" duration="0.265464" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(500,Exponential)" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealCompositionCompletesAndResetAt20xReproducesThe1xHistory(500,Exponential)" methodname="RealCompositionCompletesAndResetAt20xReproducesThe1xHistory" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="1722377818" result="Passed" start-time="2026-12-15 22:18:13Z" end-time="2026-12-15 22:18:28Z" duration="14.654701" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1142" name="RealEngineErrorIsReportedAndInvalidStartDoesNotReplaceAnActiveRun" fullname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests.RealEngineErrorIsReportedAndInvalidStartDoesNotReplaceAnActiveRun" methodname="RealEngineErrorIsReportedAndInvalidStartDoesNotReplaceAnActiveRun" classname="AirportBaggageSimulator.Tests.RealEngineIntegrationTests" runstate="Runnable" seed="1983266882" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.023904" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1188" name="BAGFLOW.SimulationTests.dll" fullname="/Users/eduardo04ssousa/Documents/ISCTE-IUL IGE/4ºAno/1ºSemestre/Processamento de Informação (PI)/BAGFLOW/Library/ScriptAssemblies/BAGFLOW.SimulationTests.dll" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:52Z" duration="24.136947" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77016" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1189" name="AirportBaggageSimulator" fullname="AirportBaggageSimulator" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:52Z" duration="23.962347" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1190" name="Tests" fullname="AirportBaggageSimulator.Tests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:52Z" duration="23.952937" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1150" name="SimulationEngineTests" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:52Z" duration="23.948242" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1172" name="ArrivalScheduleOverflowAndLossOfResolutionAreExplicitErrors" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.ArrivalScheduleOverflowAndLossOfResolutionAreExplicitErrors" methodname="ArrivalScheduleOverflowAndLossOfResolutionAreExplicitErrors" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="2026719532" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.004588" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1178" name="DensePoissonCalendarStopsInsteadOfLoopingForever" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.DensePoissonCalendarStopsInsteadOfLoopingForever" methodname="DensePoissonCalendarStopsInsteadOfLoopingForever" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="79233756" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.007701" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1167" name="EqualTimeOccurrencePrecedesArrivalAndEventsRemainChronological" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.EqualTimeOccurrencePrecedesArrivalAndEventsRemainChronological" methodname="EqualTimeOccurrencePrecedesArrivalAndEventsRemainChronological" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="602840855" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.011458" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1160" name="ExponentialArrivalsPreserveRawGapsAndQuantizedApplicationTimes" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.ExponentialArrivalsPreserveRawGapsAndQuantizedApplicationTimes" methodname="ExponentialArrivalsPreserveRawGapsAndQuantizedApplicationTimes" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="727769995" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.002058" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1161" name="FifoUsesTransportCompletionTimeThenIdForTies" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.FifoUsesTransportCompletionTimeThenIdForTies" methodname="FifoUsesTransportCompletionTimeThenIdForTies" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="907330694" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.001409" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1158" name="FiveHundredRapidArrivalsAndFrequentBlockagesRemainConsistent" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.FiveHundredRapidArrivalsAndFrequentBlockagesRemainConsistent" methodname="FiveHundredRapidArrivalsAndFrequentBlockagesRemainConsistent" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1591985940" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.023805" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1164" name="FlagCountsAreExactlyTheIndividualDecisions" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.FlagCountsAreExactlyTheIndividualDecisions" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.004171" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1162" name="FlagCountsAreExactlyTheIndividualDecisions(0)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.FlagCountsAreExactlyTheIndividualDecisions(0)" methodname="FlagCountsAreExactlyTheIndividualDecisions" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1061651895" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000968" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1163" name="FlagCountsAreExactlyTheIndividualDecisions(1)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.FlagCountsAreExactlyTheIndividualDecisions(1)" methodname="FlagCountsAreExactlyTheIndividualDecisions" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="212396818" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000447" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1177" name="HorizonFailureIsExplicitAndEngineCannotContinueUntilReinitialized" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.HorizonFailureIsExplicitAndEngineCannotContinueUntilReinitialized" methodname="HorizonFailureIsExplicitAndEngineCannotContinueUntilReinitialized" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1582588821" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000383" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1159" name="InitializationCreatesAttributesOnceAndFirstArrivalIsAtZero" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InitializationCreatesAttributesOnceAndFirstArrivalIsAtZero" methodname="InitializationCreatesAttributesOnceAndFirstArrivalIsAtZero" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1753426644" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000637" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1179" name="InvalidParametersAreRejectedBeforeUsingStreams" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidParametersAreRejectedBeforeUsingStreams" methodname="InvalidParametersAreRejectedBeforeUsingStreams" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1561358731" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.002091" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1186" name="InvalidSamplerValuesAreReportedWithoutClamping" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidSamplerValuesAreReportedWithoutClamping" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.004504" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1180" name="InvalidSamplerValuesAreReportedWithoutClamping(Weight,double.NaN)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidSamplerValuesAreReportedWithoutClamping(Weight,double.NaN)" methodname="InvalidSamplerValuesAreReportedWithoutClamping" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="790133992" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000402" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1181" name="InvalidSamplerValuesAreReportedWithoutClamping(Weight,99)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidSamplerValuesAreReportedWithoutClamping(Weight,99)" methodname="InvalidSamplerValuesAreReportedWithoutClamping" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="756225238" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000115" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1182" name="InvalidSamplerValuesAreReportedWithoutClamping(Transport,-1)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidSamplerValuesAreReportedWithoutClamping(Transport,-1)" methodname="InvalidSamplerValuesAreReportedWithoutClamping" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="458706857" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000101" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1183" name="InvalidSamplerValuesAreReportedWithoutClamping(Inspection,-1)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidSamplerValuesAreReportedWithoutClamping(Inspection,-1)" methodname="InvalidSamplerValuesAreReportedWithoutClamping" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1914370301" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000116" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1184" name="InvalidSamplerValuesAreReportedWithoutClamping(Blockage,0)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidSamplerValuesAreReportedWithoutClamping(Blockage,0)" methodname="InvalidSamplerValuesAreReportedWithoutClamping" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="682235343" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000103" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1185" name="InvalidSamplerValuesAreReportedWithoutClamping(Arrival,0)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.InvalidSamplerValuesAreReportedWithoutClamping(Arrival,0)" methodname="InvalidSamplerValuesAreReportedWithoutClamping" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1384931349" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1171" name="MetricsMatchAHandCalculatedSingleScannerRun" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.MetricsMatchAHandCalculatedSingleScannerRun" methodname="MetricsMatchAHandCalculatedSingleScannerRun" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1688472327" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000581" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1175" name="MutatingCallerConfigDoesNotAffectTheRun" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.MutatingCallerConfigDoesNotAffectTheRun" methodname="MutatingCallerConfigDoesNotAffectTheRun" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="2110833741" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000184" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1165" name="OverlappingBlockagesFreezeTransportButNotScannerAndReleaseEntryInFifo" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.OverlappingBlockagesFreezeTransportButNotScannerAndReleaseEntryInFifo" methodname="OverlappingBlockagesFreezeTransportButNotScannerAndReleaseEntryInFifo" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="624875860" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.001660" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1170" name="RawSamplesAreNotReplacedWithQuantizedDurations" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RawSamplesAreNotReplacedWithQuantizedDurations" methodname="RawSamplesAreNotReplacedWithQuantizedDurations" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1826163944" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.000397" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1157" name="RealProbabilityRunsCompleteWithEveryInvariant" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RealProbabilityRunsCompleteWithEveryInvariant" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:52Z" duration="23.833997" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1151" name="RealProbabilityRunsCompleteWithEveryInvariant(1,Constant)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RealProbabilityRunsCompleteWithEveryInvariant(1,Constant)" methodname="RealProbabilityRunsCompleteWithEveryInvariant" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="2070991057" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:28Z" duration="0.001224" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="RealProbabilityRunsCompleteWithEveryInvariant(60,Constant)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RealProbabilityRunsCompleteWithEveryInvariant(60,Constant)" methodname="RealProbabilityRunsCompleteWithEveryInvariant" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="784610628" result="Passed" start-time="2026-12-15 22:18:28Z" end-time="2026-12-15 22:18:29Z" duration="0.203229" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1153" name="RealProbabilityRunsCompleteWithEveryInvariant(500,Constant)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RealProbabilityRunsCompleteWithEveryInvariant(500,Constant)" methodname="RealProbabilityRunsCompleteWithEveryInvariant" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="581103529" result="Passed" start-time="2026-12-15 22:18:29Z" end-time="2026-12-15 22:18:40Z" duration="11.671701" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1154" name="RealProbabilityRunsCompleteWithEveryInvariant(1,Exponential)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RealProbabilityRunsCompleteWithEveryInvariant(1,Exponential)" methodname="RealProbabilityRunsCompleteWithEveryInvariant" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="192372794" result="Passed" start-time="2026-12-15 22:18:40Z" end-time="2026-12-15 22:18:40Z" duration="0.001812" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1155" name="RealProbabilityRunsCompleteWithEveryInvariant(60,Exponential)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RealProbabilityRunsCompleteWithEveryInvariant(60,Exponential)" methodname="RealProbabilityRunsCompleteWithEveryInvariant" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1847068303" result="Passed" start-time="2026-12-15 22:18:40Z" end-time="2026-12-15 22:18:40Z" duration="0.176929" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1156" name="RealProbabilityRunsCompleteWithEveryInvariant(500,Exponential)" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.RealProbabilityRunsCompleteWithEveryInvariant(500,Exponential)" methodname="RealProbabilityRunsCompleteWithEveryInvariant" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1672674565" result="Passed" start-time="2026-12-15 22:18:40Z" end-time="2026-12-15 22:18:52Z" duration="11.774143" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1174" name="ReinitializeWithFreshSeededStreamsReproducesEntireRunAndIgnoresPlayback" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.ReinitializeWithFreshSeededStreamsReproducesEntireRunAndIgnoresPlayback" methodname="ReinitializeWithFreshSeededStreamsReproducesEntireRunAndIgnoresPlayback" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1326866600" result="Passed" start-time="2026-12-15 22:18:52Z" end-time="2026-12-15 22:18:52Z" duration="0.027025" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1173" name="SnapshotsAndRecordsAreDetachedFromEngineAndEachOther" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.SnapshotsAndRecordsAreDetachedFromEngineAndEachOther" methodname="SnapshotsAndRecordsAreDetachedFromEngineAndEachOther" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1539571522" result="Passed" start-time="2026-12-15 22:18:52Z" end-time="2026-12-15 22:18:52Z" duration="0.000614" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1176" name="StepAfterCompletionIsAnIdempotentNoOp" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.StepAfterCompletionIsAnIdempotentNoOp" methodname="StepAfterCompletionIsAnIdempotentNoOp" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1382982558" result="Passed" start-time="2026-12-15 22:18:52Z" end-time="2026-12-15 22:18:52Z" duration="0.000350" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1168" name="SubTickBlockageRetainsOccurrenceWithoutInventingAStoppedInterval" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.SubTickBlockageRetainsOccurrenceWithoutInventingAStoppedInterval" methodname="SubTickBlockageRetainsOccurrenceWithoutInventingAStoppedInterval" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="581686077" result="Passed" start-time="2026-12-15 22:18:52Z" end-time="2026-12-15 22:18:52Z" duration="0.000623" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1187" name="UninitializedEngineCannotStepOrExposeRecords" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.UninitializedEngineCannotStepOrExposeRecords" methodname="UninitializedEngineCannotStepOrExposeRecords" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="1475415849" result="Passed" start-time="2026-12-15 22:18:52Z" end-time="2026-12-15 22:18:52Z" duration="0.000528" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1166" name="ZeroBlockDurationCountsOccurrencesWithoutStoppingTheBelt" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.ZeroBlockDurationCountsOccurrencesWithoutStoppingTheBelt" methodname="ZeroBlockDurationCountsOccurrencesWithoutStoppingTheBelt" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="315377226" result="Passed" start-time="2026-12-15 22:18:52Z" end-time="2026-12-15 22:18:52Z" duration="0.000325" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1169" name="ZeroTransportAndInspectionCompleteAtSubsequentTicksWithoutLoops" fullname="AirportBaggageSimulator.Tests.SimulationEngineTests.ZeroTransportAndInspectionCompleteAtSubsequentTicksWithoutLoops" methodname="ZeroTransportAndInspectionCompleteAtSubsequentTicksWithoutLoops" classname="AirportBaggageSimulator.Tests.SimulationEngineTests" runstate="Runnable" seed="2050380082" result="Passed" start-time="2026-12-15 22:18:52Z" end-time="2026-12-15 22:18:52Z" duration="0.000250" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: Temp/bagflow-editor-verification.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

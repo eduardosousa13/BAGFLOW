@@ -1,5 +1,8 @@
 # M1 + M2 — implementação e ligação
 
+> **Relato histórico de entrega/ensaio (outubro de 2026).** Os resultados abaixo aplicam-se à versão e data indicadas, não certificam as alterações atuais. Estado presente: [START_HERE](START_HERE.md) e [VISUAL_POLISH](VISUAL_POLISH.md). Nova execução Unity, inspeção gráfica e Windows pendentes; bloqueios ambientais não equivalem a falha do motor.
+
+
 Este relatório descreve a entrega original. A composição real com M3, após os PRs #1/#2, está documentada em `docs/REAL_INTEGRATION.md`.
 
 ## Âmbito e ficheiros

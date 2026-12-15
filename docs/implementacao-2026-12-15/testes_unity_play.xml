@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 22:24:21Z" end-time="2026-12-15 22:24:28Z" duration="7.1575285">
+  <test-suite type="TestSuite" id="1021" name="BAGFLOW" fullname="BAGFLOW" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 22:24:21Z" end-time="2026-12-15 22:24:28Z" duration="7.157529" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1015" name="BAGFLOW.PlayModeTests.dll" fullname="/Users/eduardo04ssousa/Documents/ISCTE-IUL IGE/4ºAno/1ºSemestre/Processamento de Informação (PI)/BAGFLOW/Library/ScriptAssemblies/BAGFLOW.PlayModeTests.dll" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 22:24:21Z" end-time="2026-12-15 22:24:28Z" duration="7.142917" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="77016" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1016" name="AirportBaggageSimulator" fullname="AirportBaggageSimulator" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 22:24:21Z" end-time="2026-12-15 22:24:28Z" duration="7.139867" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1017" name="Tests" fullname="AirportBaggageSimulator.Tests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-15 22:24:21Z" end-time="2026-12-15 22:24:28Z" duration="7.137407" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="FinalSceneVisualAcceptanceTests" fullname="AirportBaggageSimulator.Tests.FinalSceneVisualAcceptanceTests" classname="AirportBaggageSimulator.Tests.FinalSceneVisualAcceptanceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-15 22:24:21Z" end-time="2026-12-15 22:24:22Z" duration="1.642246" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="SavedSceneRemainsReadableAndSelectableAtReferenceResolutions" fullname="AirportBaggageSimulator.Tests.FinalSceneVisualAcceptanceTests.SavedSceneRemainsReadableAndSelectableAtReferenceResolutions" methodname="SavedSceneRemainsReadableAndSelectableAtReferenceResolutions" classname="AirportBaggageSimulator.Tests.FinalSceneVisualAcceptanceTests" runstate="Runnable" seed="1451955250" result="Passed" start-time="2026-12-15 22:24:21Z" end-time="2026-12-15 22:24:22Z" duration="1.627782" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1003" name="PresentationIntegrationTests" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-15 22:24:22Z" end-time="2026-12-15 22:24:28Z" duration="5.483252" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1010" name="ANewAcceptedStartReplacesTheOriginalResetSpeed" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.ANewAcceptedStartReplacesTheOriginalResetSpeed" methodname="ANewAcceptedStartReplacesTheOriginalResetSpeed" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="2086019339" result="Passed" start-time="2026-12-15 22:24:22Z" end-time="2026-12-15 22:24:22Z" duration="0.044218" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="EnableDisableCyclesDoNotDuplicateSubscriptions" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.EnableDisableCyclesDoNotDuplicateSubscriptions" methodname="EnableDisableCyclesDoNotDuplicateSubscriptions" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="20439020" result="Passed" start-time="2026-12-15 22:24:22Z" end-time="2026-12-15 22:24:22Z" duration="0.073950" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="EveryAdvancedInputReceivesThePointerInFactoryAndSavedPrefab" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.EveryAdvancedInputReceivesThePointerInFactoryAndSavedPrefab" methodname="EveryAdvancedInputReceivesThePointerInFactoryAndSavedPrefab" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="1342303066" result="Passed" start-time="2026-12-15 22:24:22Z" end-time="2026-12-15 22:24:23Z" duration="0.102325" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="PauseFreezesTheDisplayedClockAndResumeContinues" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.PauseFreezesTheDisplayedClockAndResumeContinues" methodname="PauseFreezesTheDisplayedClockAndResumeContinues" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="990224610" result="Passed" start-time="2026-12-15 22:24:23Z" end-time="2026-12-15 22:24:23Z" duration="0.046654" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="RealEngineDrivesTheUiThroughControllerAndComposition" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.RealEngineDrivesTheUiThroughControllerAndComposition" methodname="RealEngineDrivesTheUiThroughControllerAndComposition" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="825492216" result="Passed" start-time="2026-12-15 22:24:23Z" end-time="2026-12-15 22:24:28Z" duration="4.969250" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="RejectedStartDoesNotReplaceTheSpeedRestoredByReset" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.RejectedStartDoesNotReplaceTheSpeedRestoredByReset" methodname="RejectedStartDoesNotReplaceTheSpeedRestoredByReset" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="1675800988" result="Passed" start-time="2026-12-15 22:24:28Z" end-time="2026-12-15 22:24:28Z" duration="0.045548" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1008" name="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-15 22:24:28Z" end-time="2026-12-15 22:24:28Z" duration="0.185978" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(1,20)" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(1,20)" methodname="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="448940993" result="Passed" start-time="2026-12-15 22:24:28Z" end-time="2026-12-15 22:24:28Z" duration="0.032367" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(5,1)" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(5,1)" methodname="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="498925061" result="Passed" start-time="2026-12-15 22:24:28Z" end-time="2026-12-15 22:24:28Z" duration="0.025621" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(10,20)" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(10,20)" methodname="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="1725866848" result="Passed" start-time="2026-12-15 22:24:28Z" end-time="2026-12-15 22:24:28Z" duration="0.042385" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(20,5)" fullname="AirportBaggageSimulator.Tests.PresentationIntegrationTests.ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine(20,5)" methodname="ResetRestoresTheAcceptedSpeedInBothUiAndRealEngine" classname="AirportBaggageSimulator.Tests.PresentationIntegrationTests" runstate="Runnable" seed="1767794683" result="Passed" start-time="2026-12-15 22:24:28Z" end-time="2026-12-15 22:24:28Z" duration="0.029822" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: Temp/bagflow-play-verification.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

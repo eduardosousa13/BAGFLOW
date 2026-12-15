@@ -306,6 +306,10 @@ namespace AirportBaggageSimulator.Tests
             try
             {
                 var composition = root.GetComponent<SimulationComposition>();
+                double deadline=UnityEditor.EditorApplication.timeSinceStartup+5;
+                while(composition.Engine==null && UnityEditor.EditorApplication.timeSinceStartup<deadline) {
+                    UnityEditor.EditorApplication.QueuePlayerLoopUpdate();yield return null;
+                }
                 Assert.That(composition.Engine, Is.TypeOf<SimulationEngine>());
                 var views = new TestViews();
                 composition.Compose(views, views, views); // Future M4 hooks; no fake engine or sampler.

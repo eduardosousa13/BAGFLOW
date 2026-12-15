@@ -1,0 +1,32 @@
+test_chi_square_accepts_true_law_and_rejects_wrong_law (test_analysis.EmpiricalTools.test_chi_square_accepts_true_law_and_rejects_wrong_law) ... ok
+test_density_histogram_is_normalised (test_analysis.EmpiricalTools.test_density_histogram_is_normalised) ... ok
+test_ecdf_and_moments (test_analysis.EmpiricalTools.test_ecdf_and_moments) ... ok
+test_binomial_counts_need_constant_n_and_p (test_analysis.SimulationDerived.test_binomial_counts_need_constant_n_and_p) ... ok
+test_loader_rejects_wrong_header_and_parses_missing_values (test_analysis.SimulationDerived.test_loader_rejects_wrong_header_and_parses_missing_values) ... ok
+test_poisson_windows_count_overlaps_and_respect_boundaries (test_analysis.SimulationDerived.test_poisson_windows_count_overlaps_and_respect_boundaries) ... ok
+test_queue_length_reconstruction (test_analysis.SimulationDerived.test_queue_length_reconstruction) ... ok
+test_discrete_pmfs_sum_to_one (test_analysis.TheoryFormulas.test_discrete_pmfs_sum_to_one) ... ok
+test_exponential (test_analysis.TheoryFormulas.test_exponential) ... ok
+test_triangular_matches_formulas_and_scipy (test_analysis.TheoryFormulas.test_triangular_matches_formulas_and_scipy) ... ok
+test_truncated_normal_far_tail_is_stable (test_analysis.TheoryFormulas.test_truncated_normal_far_tail_is_stable) ... ok
+test_truncated_normal_is_not_the_plain_normal (test_analysis.TheoryFormulas.test_truncated_normal_is_not_the_plain_normal) ... ok
+test_analysis_is_reproducible (test_analysis.UnityExports.test_analysis_is_reproducible) ... ok
+test_binomial_and_poisson_from_runs (test_analysis.UnityExports.test_binomial_and_poisson_from_runs) ... ok
+test_raw_samples_follow_the_approved_laws (test_analysis.UnityExports.test_raw_samples_follow_the_approved_laws) ... ok
+test_single_export_is_consistent (test_analysis.UnityExports.test_single_export_is_consistent) ... ok
+test_all_generated_cells_compile (test_notebook_updates.NotebookSourceTests.test_all_generated_cells_compile) ... ok
+test_historical_result_and_reference_provenance_retained (test_notebook_updates.NotebookSourceTests.test_historical_result_and_reference_provenance_retained) ... ok
+test_matches_by_seed_and_uses_difference_uncertainty (test_notebook_updates.PairedDifferenceTests.test_matches_by_seed_and_uses_difference_uncertainty) ... ok
+test_rejects_missing_duplicate_and_nonfinite_pairs (test_notebook_updates.PairedDifferenceTests.test_rejects_missing_duplicate_and_nonfinite_pairs) ... ok
+test_binomial_batch (test_reference.ReferenceDistributionTests.test_binomial_batch) ... ok
+test_edge_parameters (test_reference.ReferenceDistributionTests.test_edge_parameters) ... ok
+test_exponential_mean (test_reference.ReferenceDistributionTests.test_exponential_mean) ... ok
+test_poisson_fixed_window (test_reference.ReferenceDistributionTests.test_poisson_fixed_window) ... ok
+test_repeatable_random_streams (test_reference.ReferenceDistributionTests.test_repeatable_random_streams) ... ok
+test_triangular_mean_variance (test_reference.ReferenceDistributionTests.test_triangular_mean_variance) ... ok
+test_truncated_normal_limits (test_reference.ReferenceDistributionTests.test_truncated_normal_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.539s
+
+OK

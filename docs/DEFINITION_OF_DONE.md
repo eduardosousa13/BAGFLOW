@@ -1,7 +1,7 @@
 # DEFINITION_OF_DONE — critérios de aceitação e integração
 
-## O que é o pacote
-Este é um **pacote de especificação e bootstrap**, não o simulador funcional. O código completo será desenvolvido pelos membros no repositório existente. Os PDFs do professor devem estar disponíveis às IAs de cada membro separadamente; não estão neste ZIP.
+## Estado atual
+O repositório contém o simulador integrado. Os critérios abaixo continuam como portas de aceitação; caixas abertas não significam ausência de implementação. Evidência histórica deve manter data e versão. A passagem final aprovou 150 testes EditMode e 11 PlayMode, 27 testes Python e 21 células do notebook. A apresentação foi revista nas duas resoluções; Windows/projetor continuam não verificados. Os critérios de processo/equipa abaixo mantêm estado próprio e não representam uma publicação em main. Ver [checklist atual](INTEGRATION_CHECKLIST.md).
 
 ## Portas para desenvolvimento em paralelo
 - [ ] `main` limpa e commit de referência publicado.
@@ -18,15 +18,15 @@ Este é um **pacote de especificação e bootstrap**, não o simulador funcional
 - [ ] Não tem caches `.pyc`, `Library/`, ficheiros pessoais ou segredos.
 
 ## M2 Probabilidade
-- [ ] Implementar `IDistributionSampler` e `IRandomStreamProvider` e regra de seed estável; testes de limites, falhas, reprodução e momentos.
-- [ ] Integrar transformações corretas; tratar `U=0`, taxas inválidas e caudas da normal truncada sem clamp.
-- [ ] Poisson é processo de ocorrências por incrementos exponenciais, não uma segunda contagem aleatória redundante.
+- [x] Implementar `IDistributionSampler` e `IRandomStreamProvider` e regra de seed estável; testes de limites, falhas, reprodução e momentos.
+- [x] Integrar transformações corretas; tratar `U=0`, taxas inválidas e caudas da normal truncada sem clamp.
+- [x] Poisson é processo de ocorrências por incrementos exponenciais, não uma segunda contagem aleatória redundante.
 
 ## M3 Motor
-- [ ] `ISimulationEngine` com dois modos de chegada, N finito, tapete com bloqueios, scanner único, FIFO, triagem e término.
-- [ ] Expor `TransportProgress01`, `ScanProgress01` e `QueuePosition` em cópias do snapshot; valores válidos e monotónicos no estado correspondente.
-- [ ] Não processar duas malas no scanner; não sinalizar mais do que N; contador de eventos é único.
-- [ ] Seeds de teste reproduzem eventos; adicionar limites de segurança para configuração inválida/estagnação.
+- [x] `ISimulationEngine` com dois modos de chegada, N finito, tapete com bloqueios, scanner único, FIFO, triagem e término.
+- [x] Expor `TransportProgress01`, `ScanProgress01` e `QueuePosition` em cópias do snapshot; valores válidos e monotónicos no estado correspondente.
+- [x] Não processar duas malas no scanner; não sinalizar mais do que N; contador de eventos é único.
+- [x] Seeds de teste reproduzem eventos; adicionar limites de segurança para configuração inválida/estagnação.
 
 ## M4 UI
 - [ ] Implementar as interfaces de `UNITY_HANDOFF.md`; produzir prefabs que M1 possa arrastar para `MainSimulation.unity`.
@@ -34,12 +34,21 @@ Este é um **pacote de especificação e bootstrap**, não o simulador funcional
 - [ ] Visível: entrada, tapete, FIFO, scanner, aprovado/sinalizado; painel de métricas; pausa, reset, velocidade e exportar.
 
 ## M5 Validação
-- [ ] Exportar `bags.csv`, `events.csv`, `config.json` com cabeçalhos e tipos especificados.
-- [ ] O notebook lê CSV do Unity (não dados fictícios), compara amostras brutas com FDP/FMP e FDPC; Binomial por lotes; Poisson por janelas fixas.
-- [ ] Registar fontes reais apenas quando sustentam exatamente a métrica; classificar os restantes parâmetros como didáticos.
+- [x] Exportar `bags.csv`, `events.csv`, `config.json` com cabeçalhos e tipos especificados.
+- [x] O notebook lê CSV do Unity (não dados fictícios), compara amostras brutas com FDP/FMP e FDPC; Binomial por lotes; Poisson por janelas fixas.
+- [x] Registar fontes reais apenas quando sustentam exatamente a métrica; classificar os restantes parâmetros como didáticos.
 
 ## M1 Integração e fecho
 - [ ] `main` compila; cena corre N malas e mostra 2 saídas; 1/5/10/20x e seed constante não alteram a lógica.
 - [ ] Exports coerentes com contagens do dashboard e sem eventos duplicados.
 - [ ] Há evidência dos cinco modelos, histogramas, limitações e mini-relatório/roteiro.
 - [ ] Testar reinício, pausa, bloqueios em série, chegada constante e exponencial, erro de configuração e conclusão.
+
+## Fecho das correções atuais
+
+- [x] Validar apresentação industrial, seleção/peso/marcador H, média de pesos criados, perfis, pausa e configuração aceite no Editor.
+- [x] Executar notebook com dependências opcionais e gerar novas figuras; distinguir referências Python de CSV Unity.
+- [x] Preservar p=0,038 e explicar multiplicidade sem escolher N/seeds pelo resultado.
+- [x] Gerar nove cenários adicionais em pasta nova, com 300 seeds comuns e origem C#/Mono registada.
+- [x] Executar IC95% Student no notebook; resumo CSV atual usa aproximação normal identificada.
+- [x] Registar o ensaio gráfico atual e as limitações restantes de Windows/projetor sem reutilizar aprovações históricas.
