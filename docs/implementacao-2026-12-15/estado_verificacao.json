@@ -1,0 +1,39 @@
+{
+  "unity": {
+    "total_passed": 161,
+    "total_failed": 0,
+    "phases": {
+      "EditMode": {
+        "passed": 150,
+        "failed": 0,
+        "skipped": 0,
+        "end": "2026-12-15 22:18:52Z",
+        "xml": "testes_unity_editor.xml"
+      },
+      "PlayMode": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "end": "2026-12-15 22:24:28Z",
+        "xml": "testes_unity_play.xml"
+      }
+    }
+  },
+  "python": {
+    "passed": 27,
+    "failed": 0
+  },
+  "notebook": {
+    "code_cells": 21,
+    "executed": 21,
+    "error_outputs": 0
+  },
+  "captures": [
+    "advanced-1366x768.png",
+    "advanced-1920x1080.png",
+    "main-1366x768.png",
+    "main-1920x1080.png",
+    "queue-1366x768.png",
+    "queue-1920x1080.png"
+  ]
+}

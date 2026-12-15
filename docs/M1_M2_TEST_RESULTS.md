@@ -1,5 +1,8 @@
 # Evidência de testes M1 + M2
 
+> **Relato histórico de entrega/ensaio (outubro de 2026).** Os resultados abaixo aplicam-se à versão e data indicadas, não certificam as alterações atuais. Estado presente: [START_HERE](START_HERE.md) e [VISUAL_POLISH](VISUAL_POLISH.md). Nova execução Unity, inspeção gráfica e Windows pendentes; bloqueios ambientais não equivalem a falha do motor.
+
+
 Execução inicial do PR em 22/10/2026, Unity **6000.6.7f1 (b22767f04f04)**, macOS, Mono. O executável real do Editor compilou os assemblies e executou o Test Runner numa cópia isolada em `/tmp/bagflow-m1m2-unity`, com `Assets`, `Packages` e `ProjectSettings` do repositório. A primeira importação ocorreu numa Library nova. Não foram alteradas as configurações do projeto original.
 
 ## Resultado inicial

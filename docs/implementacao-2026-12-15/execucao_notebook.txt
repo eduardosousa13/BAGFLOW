@@ -1,0 +1,31 @@
+[NbConvertApp] Converting notebook validation/BAGFLOW_validation.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/eduardo04ssousa/.cache/fontconfig
+	/Users/eduardo04ssousa/.fontconfig
+[IPKernelApp] ERROR | Exception during subprocesses termination
+Traceback (most recent call last):
+  File "/tmp/bagflow-validation-env/lib/python3.12/site-packages/ipykernel/kernelbase.py", line 1645, in _at_shutdown
+    await self._progressively_terminate_all_children()
+  File "/tmp/bagflow-validation-env/lib/python3.12/site-packages/ipykernel/kernelbase.py", line 1623, in _progressively_terminate_all_children
+    if not self._process_children():
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/bagflow-validation-env/lib/python3.12/site-packages/ipykernel/kernelbase.py", line 1606, in _process_children
+    all_children = kernel_process.children(recursive=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/bagflow-validation-env/lib/python3.12/site-packages/psutil/__init__.py", line 978, in children
+    ppid_map = _ppid_map()
+               ^^^^^^^^^^^
+  File "/tmp/bagflow-validation-env/lib/python3.12/site-packages/psutil/__init__.py", line 256, in _ppid_map
+    for pid in pids():
+               ^^^^^^
+  File "/tmp/bagflow-validation-env/lib/python3.12/site-packages/psutil/__init__.py", line 1485, in pids
+    ret = sorted(_psplatform.pids())
+                 ^^^^^^^^^^^^^^^^^^
+  File "/tmp/bagflow-validation-env/lib/python3.12/site-packages/psutil/_psosx.py", line 320, in pids
+    ls = cext.pids()
+         ^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted (originated from sysctl() malloc 1/3)
+[NbConvertApp] Writing 964107 bytes to validation/BAGFLOW_validation.ipynb

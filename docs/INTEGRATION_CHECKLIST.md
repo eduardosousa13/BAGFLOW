@@ -1,28 +1,31 @@
-# BAGFLOW — checklist de integração do coordenador
+# BAGFLOW — checklist de integração atual
 
-## Verificações antes de copiar
-- `git status` limpo na `main` e `git remote -v` para `eduardosousa13/BAGFLOW`.
-- `Assets/Scenes/MainSimulation.unity` existe; Unity Editor 6000.6.7f1.
-- O pacote contém apenas documentação, código de contratos e testes de referência; não tem `ProjectSettings`, `Packages` ou `.gitignore`.
+Passagem local de 15/12/2026 em Unity 6000.6.7f1/macOS. Evidências: [relatório](IMPLEMENTACAO_2026-12-15.md).
 
-## Verificações depois de copiar
-- Na raiz: `AGENTS.md`, `README.md`, pasta `docs/`, pasta `validation/`, `Assets/Scripts/Contracts/SimulationContracts.cs`.
-- Nenhum `CLAUDE.md` obrigatório; Claude Code deve ser instruído a ler `AGENTS.md`.
-- Reabrir o Unity e deixar concluir a importação: confirmar Console sem erros e cena `MainSimulation` guardada.
-- `git status --short` mostra apenas os ficheiros esperados e `.meta` novos das pastas Unity; **não** deve mostrar caches `Library/` ou `Temp/`.
-- Fazer commit e push da base antes de colegas criarem branches.
-- Colegas devem clonar após este commit e usar uma instalação local do Editor **na mesma versão**, mas própria para macOS ou Windows.
+## Estrutura e contratos
 
-## Não fazer
-- Não substituir ficheiros atuais em `ProjectSettings/` ou `Packages/`.
-- Não instalar Unity VCS em paralelo com GitHub.
-- Não criar outro projeto Unity dentro do atual.
-- Não deixar assistentes editar `MainSimulation.unity` em paralelo.
-- Não misturar branches antes de validar compilação e contratos.
+- [x] Cena principal e contratos presentes; AGENTS.md raiz aponta para docs/AGENTS.md.
+- [x] Geradores, motor, composição, vistas e exportação implementados; contratos e núcleo matemático preservados.
+- [x] Projeto importado e fontes compilados sem erros; dois prefabs migrados com referências da cena preservadas.
+- [x] 150 testes EditMode + 11 PlayMode aprovados, zero falhas/ignorados; dois XML guardados.
 
-## V3 — correções de coordenação
-- [ ] `UNITY_HANDOFF.md` lido por M1 e M4; interface e nomes exatos reconciliados.
-- [ ] `TransportProgress01`, `ScanProgress01`, `QueuePosition` visíveis a partir do motor, sem cálculo de estados na UI.
-- [ ] Reset recria RNG provider a partir da seed, não reutiliza instância.
-- [ ] Confirmar que README existente permaneceu inalterado ao extrair o ZIP.
-- [ ] Não versionar __pycache__ nem *.pyc.
+## Ensaio no Editor
+
+- [x] UI com N=1/60/500 em chegada constante e exponencial: FIFO, scanner único, contagens finais e duas saídas.
+- [x] Iniciar, pausar, retomar, reiniciar e repetir seed; velocidades 1×/5×/10×/20×; histórico lógico reproduzível.
+- [x] Perfis implementados; parâmetros de baixa procura/bloqueios verificados e ambos capturados; configuração inválida não substitui a aceite.
+- [x] Peso, média de pesos criados, H, seleção e limiar aceite sincronizado após iniciar/reset.
+- [x] Cena principal, fila formada, bloqueio/peso e campos avançados revistos em 1920×1080 e 1366×768; campos dentro do ecrã e atingíveis pelo raycaster.
+- [x] Exportações comparadas com contagens/registos; mensagens de erro/sucesso exercitadas pelos testes de exportação.
+- [ ] Ensaio em Windows, incluindo clone e tratamento do symlink AGENTS.
+- [ ] Leitura num projetor físico.
+
+## Validação científica
+
+- [x] Notebook separa referências Python de exportações C# reais e preserva p=0,038.
+- [x] 27 testes Python e 21 células do notebook passaram; zero outputs de erro.
+- [x] Nove cenários adicionais, 300 seeds comuns por cenário; origem C#/Mono documentada e histórico preservado.
+- [x] IC95% Student emparelhado executado; resumo CSV separado conserva aproximação normal explicitamente identificada.
+- [x] Figuras regeneradas; escalas completas, títulos legíveis e eixos discretos inteiros.
+
+Os resultados locais não certificam Windows, projetor físico ou calibração aeroportuária. A publicação para revisão usa a branch `feature/visual-polish`; consultar os commits e o pedido de revisão no GitHub.

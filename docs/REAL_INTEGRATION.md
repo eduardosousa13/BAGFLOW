@@ -1,5 +1,8 @@
 # Integração real M1 + M3
 
+> **Relato histórico de entrega/ensaio (outubro de 2026).** Os resultados abaixo aplicam-se à versão e data indicadas, não certificam as alterações atuais. Estado presente: [START_HERE](START_HERE.md) e [VISUAL_POLISH](VISUAL_POLISH.md). Nova execução Unity, inspeção gráfica e Windows pendentes; bloqueios ambientais não equivalem a falha do motor.
+
+
 **Integração final:** a cena principal já contém o prefab UI, as três referências da composição e o adaptador M5. Ver [montagem final e roteiro de demonstração](FINAL_SCENE_INTEGRATION.md). O relato original do módulo abaixo mantém a sua rastreabilidade.
 
 Base: `origin/main` após integrar os PRs #1 e #2. Contratos aprovados e código de Probability/Simulation preservados.

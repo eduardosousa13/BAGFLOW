@@ -1,5 +1,8 @@
 # M5 — exportação, validação estatística e fontes
 
+> **Relato histórico de entrega/ensaio (outubro de 2026).** Os resultados abaixo aplicam-se à versão e data indicadas, não certificam as alterações atuais. Estado presente: [START_HERE](START_HERE.md) e [VISUAL_POLISH](VISUAL_POLISH.md). Nova execução Unity, inspeção gráfica e Windows pendentes; bloqueios ambientais não equivalem a falha do motor.
+
+
 **Integração final:** a cena principal já contém o prefab UI, as três referências da composição e o adaptador M5. Ver [montagem final e roteiro de demonstração](FINAL_SCENE_INTEGRATION.md). O relato original do módulo abaixo mantém a sua rastreabilidade.
 
 Branch `feature/validation-export`. Não altera contratos, geradores M2, motor M3, `SimulationController`, cena principal nem componentes M4.
@@ -86,3 +89,31 @@ Contém: proveniência e integridade; para Triangular (transporte **nominal**), 
 * Amostras de uma execução vêm do mesmo stream; seeds consecutivas entre execuções. Testes de ajustamento são indicativos (sem correção para comparações múltiplas).
 * Tempos operacionais quantizados a Δt = 0,1 s; o tempo bloqueado exportado em `runs.csv` é a contabilização por tick do motor.
 * Parâmetros didáticos (ver `docs/DATA_SOURCES.md`); as fontes só contextualizam ordens de grandeza.
+
+## Atualização da validação após auditoria
+
+Os dados históricos em `validation/data/unity` permanecem intactos. O notebook acrescenta uma secção didática com os cinco geradores de `reference_samplers.py`: uniformes, inversa triangular/exponencial, Box–Muller com rejeição, soma de Bernoulli e intervalos exponenciais para Poisson. Estas amostras Python são referências e nunca são apresentadas como CSV Unity.
+
+O p-valor histórico Binomial **0,038** é preservado, com explicação de multiplicidade. Não se alteram seeds, parâmetros nem tamanho do lote para obter aprovação estatística. Em 15/12, as 21 células de código foram executadas sem outputs de erro, com as dependências num ambiente isolado. Os 27 testes Python passaram; as figuras foram regeneradas. Versões e registos encontram-se em `docs/implementacao-2026-12-15/`.
+
+### Novos cenários sem sobrescrever dados
+
+Unity → **BAGFLOW → M5 → Generate additional paired scenarios**, ou:
+
+```sh
+Unity -batchmode -nographics -projectPath <projeto> \
+  -executeMethod AirportBaggageSimulator.EditorTools.ValidationDataMenu.GenerateAdditionalScenarios \
+  -bagflowOut <diretorio-novo>
+```
+
+O destino por defeito é `validation/data/unity/additional_paired`. A raiz deve ser nova; o comando recusa pastas existentes, incluindo gerações parciais. Para repetir, escolher outro destino. As nove configurações usam seeds 400000–400299: base/no_block; low_demand/low_demand_no_block/low_demand_frequent; service4_constant/service4_constant_no_block; service4_exponential/service4_exponential_no_block. Baixa procura tem chegada média 10 s, serviço 8 s; frequente taxa 1/20; service4 tem chegada média 5 s e serviço 4 s. Os parâmetros originais não são substituídos.
+
+O notebook procura o destino por defeito e indica explicitamente os pares ausentes. Para destino alternativo, ajustar a variável `additional`. Com dados presentes compara diferenças por seed usando IC95% t de Student; exige seeds únicas e conjuntos iguais. São intervalos individuais sem correção de multiplicidade. A evidência anterior em `docs/auditoria-2026-12-15/cenarios_emparelhados.csv` pertence ao ensaio C# fora do Editor e não é reclassificada como exportação Unity.
+
+Gráficos atualizados no código: densidade por largura de bin mesmo com pontos; inspeção/espera/tempo total em painéis separados cobrindo os dados; ticks discretos inteiros e títulos repartidos. Os PNG foram regenerados na execução completa de 15/12. Testes novos: `python -m unittest discover -s validation -p 'test_notebook_updates.py' -v`; testes emparelhados requerem scipy/pandas/numpy.
+
+## Conjuntos adicionais efetivamente produzidos em 15/12/2026
+
+`validation/data/unity/additional_paired` contém nove cenários × 300 execuções, seeds 400000–400299. Foram gerados com os mesmos fontes C# de domínio/exportação compilados no Mono fornecido pelo Unity, **fora do Editor**. `app_version=BAGFLOW-domain-Mono-2026-12-15` e `provenance.json` identificam a origem e os hashes. Não são uma nova execução do Test Runner. Os CSV grandes foram comprimidos sem perdas para `.csv.gz`.
+
+Os dados originais de outubro permanecem intactos. `summary_differences.csv` fornece diferenças emparelhadas e IC95% por aproximação normal; os nomes das colunas explicitam essa aproximação. O notebook executado usa Student. As novas células e figuras foram executadas/regeneradas em 15/12, preservando os CSV históricos.

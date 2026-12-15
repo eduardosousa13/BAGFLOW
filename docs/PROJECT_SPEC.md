@@ -6,6 +6,8 @@ Simulador de gestão e triagem de bagagens de aeroporto em Unity, **2D vista sup
 Regras atuais transmitidas pelo utilizador: sem exame/teste; mostrar o simulador funcional, matemática utilizada e localização da implementação. O mini-relatório é apoio de apresentação, não entrega obrigatória conhecida. Código não solicitado para entrega, mas será versionado para o grupo. Distinguir estas informações das notas dos slides antigos.
 
 ## 2. Visual e experiência
+A apresentação atual mantém Canvas/uGUI, com disposição industrial aplicada por `IndustrialLayout`, quatro métricas em destaque e controlos inferiores. Seleção de mala mostra peso e tempos disponíveis; média de peso exclui malas ainda não criadas; marcador H usa o limiar visual aceite, sem efeito na triagem. Ver [VISUAL_POLISH](VISUAL_POLISH.md).
+
 - Vista superior 2D com aspeto simples/moderadamente elaborado; fundo limpo, tapete animado, scanner, duas saídas e dashboard.
 - No painel inicial: N malas; modo de chegada `Constant` ou `Exponential`; intervalo/tempo médio entre chegadas; seleção de perfis (`Didático`, `Baixa procura`, `Alta procura`, `Bloqueios frequentes`); seed; Iniciar.
 - Durante: animação das malas, cores/legenda por estado, relógio simulado, nº criadas/concluídas/em fila, scanner ocupado/livre, bloqueios, tempo médio de espera, tempo total; Pausa/Retoma, velocidade 1x/5x/10x/20x, Reiniciar.
@@ -86,4 +88,4 @@ Invariantes: `0<=Completed<=Created<=N`; `Completed=Approved+Flagged`; cada baga
 Sem 3D, física de colisão, passageiros, voos, inventário, identificação real de bagagens, inspeção manual, múltiplos scanners, base de dados, rede, inteligência artificial operacional ou alegações de previsão real de aeroportos. Sem mudar distribuição aprovada por conveniência.
 
 ## 13. Experiências para demonstração
-A: baixa procura (intervalos de chegada maiores). B: procura elevada (intervalos menores). C: bloqueios frequentes (λB maior). Cada cenário é guardado com seed e configuração; comparar fluxos/tempos; não interpretar uma execução isolada como conclusão estatística. Para inferência, repetir seeds.
+A: baixa procura (intervalo médio 10 s, serviço 8 s). B: procura elevada (intervalo 2,5 s, serviço 8 s). C: bloqueios frequentes (intervalo 10 s, serviço 8 s, λB=1/20 s⁻¹). O perfil Didático conserva intervalo 5 s, serviço 8 s e λB=1/120 s⁻¹. Cada cenário é guardado com seed e configuração; comparar fluxos/tempos; não interpretar uma execução isolada como conclusão estatística. Para inferência, repetir seeds.

@@ -1,5 +1,8 @@
 # Integração final M1–M5 e demonstração
 
+> **Relato histórico de entrega/ensaio (outubro de 2026).** Os resultados abaixo aplicam-se à versão e data indicadas, não certificam as alterações atuais. Estado presente: [START_HERE](START_HERE.md) e [VISUAL_POLISH](VISUAL_POLISH.md). Nova execução Unity, inspeção gráfica e Windows pendentes; bloqueios ambientais não equivalem a falha do motor.
+
+
 A `MainSimulation.unity` contém uma instância ligada a `Assets/Prefabs/BAGFLOW_UI.prefab`. O objeto existente `BAGFLOW Integration` mantém um único `SimulationController` e uma única `SimulationComposition`, e recebe `SimulationCsvExportAdapter`. A composição referencia explicitamente `World`, `Dashboard` e `Controls`; a raiz da UI e o adaptador referenciam o mesmo controlador. Os campos legados do controlador ficam vazios. A montagem foi guardada pelo Unity Editor usando `PrefabUtility.InstantiatePrefab` e `BagflowUiBuilder.ConnectComposition`.
 
 Câmara, luz, URP, contratos, distribuições, motor e análise estatística foram preservados. A composição cria o único motor real no seu `Start`; o prefab cria um único EventSystem quando ainda não existe. Não há `VisualSandboxDemo` na cena principal.
