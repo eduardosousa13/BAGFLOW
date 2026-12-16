@@ -25,4 +25,4 @@ Para repetir a suite Python/notebook, instalar `validation/requirements-optional
 
 O simulador pode continuar em segundo plano; usar o botão **Pausar** para o suspender.
 
-Estado da revisão de 16/12, correções de portabilidade, publicação e apresentação: [correções finais](docs/CORRECOES_FINAIS_2026-12-16.md). Os resultados Unity acima pertencem ao ensaio de 15/12; não representam uma nova passagem no Editor.
+Estado da revisão de 16/12, correções de portabilidade, publicação e apresentação: [correções finais](docs/CORRECOES_FINAIS_2026-12-16.md). A repetição de 16/12 no Editor voltou a aprovar os 150 testes EditMode e 11 PlayMode, sem falhas ou ignorados; os XML atuais estão em `docs/revisao-2026-12-16/`.

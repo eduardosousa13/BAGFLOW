@@ -1,0 +1,10 @@
+{
+    "state": "finished",
+    "scene": "Assets/Scenes/MainSimulation.unity",
+    "utc": "2026-12-16T04:46:32.5164130Z",
+    "passed": 161,
+    "failed": 0,
+    "playing": true,
+    "compiling": false,
+    "updating": false
+}

@@ -16,10 +16,10 @@ Branch local revista: `feature/visual-polish`, base `c54227e`. Esta revisão res
 | Suite Python completa | 27 testes aprovados, zero falhas, erros ou ignorados; repetida com `LC_ALL=C`, `PYTHONUTF8=0` e codificação predefinida **US-ASCII** |
 | Notebook | Estrutura validada por `nbformat`; 21 células de código executadas sequencialmente em Python, sem exceções; nenhum output de erro no notebook guardado |
 | Dados e figuras | Dados e outputs históricos preservados; figuras desta repetição em pasta temporária |
-| Unity | Nova tentativa bloqueada no arranque do Package Manager: `listen EPERM` ao criar o socket local; a abertura gráfica também não respondeu |
-| Referência Unity anterior | XML de 15/12: 150 EditMode + 11 PlayMode aprovados; não são uma nova execução em 16/12 |
+| Unity | Nova passagem no Editor aberto: **150 EditMode + 11 PlayMode aprovados**, zero falhas ou ignorados; Unity 6000.6.7f1/macOS |
+| Capturas atuais | Seis imagens em 1920×1080 e 1366×768; fila, peso/bloqueio e parâmetros avançados verificados em PlayMode |
 
-Evidências desta passagem: [testes Python](revisao-2026-12-16/testes_python.txt) e [execução das células](revisao-2026-12-16/notebook.txt). As células foram executadas sem servidor/kernel Jupyter; isto verifica os cálculos, não o arranque de um kernel neste ambiente. Código, cena, prefabs, parâmetros, packages e configurações Unity não foram alterados nesta revisão.
+Evidências desta passagem: [testes Python](revisao-2026-12-16/testes_python.txt) e [execução das células](revisao-2026-12-16/notebook.txt). As células foram executadas sem servidor/kernel Jupyter; isto verifica os cálculos, não o arranque de um kernel neste ambiente. Código de produção, cena, prefabs, parâmetros e packages não foram alterados nesta revisão. Evidências Unity atuais: [150 EditMode](revisao-2026-12-16/testes_unity_editor.xml), [11 PlayMode](revisao-2026-12-16/testes_unity_play.xml) e [estado final](revisao-2026-12-16/estado_unity.json).
 
 ## Publicação GitHub
 
@@ -28,14 +28,14 @@ Consulta direta ao GitHub em 16/12 confirmou:
 - [PR #8](https://github.com/eduardosousa13/BAGFLOW/pull/8) integrado em `feature/final-scene-integration`, commit `90e4725ce8b7d044775d3b07a9f376db66be26fa`.
 - `main` ainda em `0f859388fa9257a3acf3541ce0f14b4638b86af9` (PR #7), anterior às alterações visuais/estatísticas de 15/12.
 
-**Pendente:** publicar esta revisão e integrar a versão final em `main`. O acesso de rede do terminal falhou na resolução de `github.com`; o navegador está sem sessão GitHub iniciada e não permite publicar/efetuar merge. As referências remotas locais estão desatualizadas e não devem ser tomadas como o estado atual do servidor. Não substituir nem forçar a `main`: atualizar as referências, integrar por PR e confirmar que os commits finais estão presentes.
+A ligação Git foi restabelecida e o commit `b3c7f0f` publicado em `feature/visual-polish`. A integração final reúne os históricos de `main`, `feature/final-scene-integration` e desta revisão, preservando os commits anteriores e sem push forçado. As evidências Unity desta revisão aplicam-se ao mesmo código de produção integrado; as alterações finais são documentação e resultados de testes.
 
 ## Itens Unity da análise
 
 | Item | Disposição |
 |---|---|
 | Peso médio | Já visível no painel de detalhes, calculado só para malas criadas. Repeti-lo no dashboard é opcional. |
-| SampleScene e Welcome | Recursos de template não usados pela cena principal. Remoção opcional adiada: sem uma nova importação/validação Unity disponível, não alterar packages nem assets por arrumação. |
+| SampleScene e Welcome | Recursos de template não usados pela cena principal. Mantidos: não impedem a execução nem os 161 testes aprovados. Não se alteraram packages ou assets funcionais para esta arrumação opcional. |
 | `DefaultCompany` | Sem efeito no modelo. Mantido para preservar o destino atual das exportações. |
 | Windows/projetor | Não verificados. A passagem macOS não certifica estes ambientes. |
 

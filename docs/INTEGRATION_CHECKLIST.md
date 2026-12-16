@@ -2,7 +2,7 @@
 
 Passagem local de 15/12/2026 em Unity 6000.6.7f1/macOS. Evidências: [relatório](IMPLEMENTACAO_2026-12-15.md).
 
-Revisão posterior em 16/12: leitura UTF-8 dos testes do notebook corrigida e 27 testes Python novamente aprovados. A tentativa de repetir o Unity foi bloqueada no arranque do Package Manager (`listen EPERM`); os resultados Unity abaixo mantêm a data de 15/12. O PR #8 foi integrado em `feature/final-scene-integration`, mas a `main` consultada no GitHub ainda termina em `0f85938`. Ver [correções finais e pendências](CORRECOES_FINAIS_2026-12-16.md).
+Revisão posterior em 16/12: leitura UTF-8 corrigida; 27 testes Python aprovados também com codificação predefinida US-ASCII; 21 células do notebook executadas sem erros. A repetição no Unity aberto aprovou **150 EditMode + 11 PlayMode**, sem falhas ou ignorados, com novas capturas nas duas resoluções. Evidências atuais: [correções finais](CORRECOES_FINAIS_2026-12-16.md) e `revisao-2026-12-16/`. A listagem abaixo conserva a evidência de 15/12, agora complementada por esta nova passagem.
 
 ## Estrutura e contratos
 
