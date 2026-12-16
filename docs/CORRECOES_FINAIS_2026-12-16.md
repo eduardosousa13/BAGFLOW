@@ -23,12 +23,12 @@ Evidências desta passagem: [testes Python](revisao-2026-12-16/testes_python.txt
 
 ## Publicação GitHub
 
-Consulta direta ao GitHub em 16/12 confirmou:
+Na consulta inicial ao GitHub em 16/12:
 
 - [PR #8](https://github.com/eduardosousa13/BAGFLOW/pull/8) integrado em `feature/final-scene-integration`, commit `90e4725ce8b7d044775d3b07a9f376db66be26fa`.
 - `main` ainda em `0f859388fa9257a3acf3541ce0f14b4638b86af9` (PR #7), anterior às alterações visuais/estatísticas de 15/12.
 
-A ligação Git foi restabelecida e o commit `b3c7f0f` publicado em `feature/visual-polish`. A integração final reúne os históricos de `main`, `feature/final-scene-integration` e desta revisão, preservando os commits anteriores e sem push forçado. As evidências Unity desta revisão aplicam-se ao mesmo código de produção integrado; as alterações finais são documentação e resultados de testes.
+A ligação Git foi restabelecida e o commit `b3c7f0f` publicado em `feature/visual-polish`. A integração foi concluída e confirmada no servidor: `main` e `feature/visual-polish` passaram para `09ef7f35fa429a5561998772b400b7b9abeb8585`, com o histórico anterior preservado. A integração final reúne os históricos de `main`, `feature/final-scene-integration` e desta revisão, preservando os commits anteriores e sem push forçado. As evidências Unity desta revisão aplicam-se ao mesmo código de produção integrado; as alterações finais são documentação e resultados de testes.
 
 ## Itens Unity da análise
 

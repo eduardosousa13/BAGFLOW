@@ -30,4 +30,4 @@ Revisão posterior em 16/12: leitura UTF-8 corrigida; 27 testes Python aprovados
 - [x] IC95% Student emparelhado executado; resumo CSV separado conserva aproximação normal explicitamente identificada.
 - [x] Figuras regeneradas; escalas completas, títulos legíveis e eixos discretos inteiros.
 
-Os resultados locais não certificam Windows, projetor físico ou calibração aeroportuária. A publicação para revisão usa a branch `feature/visual-polish`; consultar os commits e o pedido de revisão no GitHub.
+Os resultados locais não certificam Windows, projetor físico ou calibração aeroportuária. A versão validada, as correções finais e as novas evidências foram integradas e publicadas em `main` em 16/12; o histórico inclui o PR #8, anteriormente integrado em `feature/final-scene-integration`.
