@@ -91,6 +91,8 @@ Na cena principal atual, `SimulationComposition` constrói o motor real no Start
 
 ## Lacunas de contrato e exportação
 
+**Estado histórico desta secção:** as lacunas abaixo descrevem a entrega M1/M2 de outubro. A integração atual já liga `BindExporter` ao `SimulationCsvExportAdapter`/`CsvExporter`, chama `NotifyExportCompleted(path)` e apresenta o destino na UI. Ver [integração final](FINAL_SCENE_INTEGRATION.md) e [exportação implementada](M5_VALIDATION_EXPORT.md). O texto seguinte preserva a decisão original, não uma pendência atual.
+
 Os contratos de geradores, motor, registos, métricas, snapshots, progresso, FIFO e seis eventos de controlos são suficientes para M1/M2. Não foi necessário alterar a API existente.
 
 Faltam duas capacidades partilhadas para fechar a exportação:

@@ -1,0 +1,103 @@
+Revisão 16/12/2026: células executadas sequencialmente em Python, sem kernel Jupyter.
+Notebook validado por nbformat; outputs históricos preservados; figuras novas em /tmp.
+
+CELL 1
+numpy 2.3.5 | pandas 2.2.3 | matplotlib 3.11.2
+
+CELL 3
+
+CELL 5
+
+CELL 6
+Parâmetros aprovados (config.json da execução exemplo):
+
+CELL 8
+Execução exemplo: consistente
+samples_n500: 25 execuções completas; Approved+Flagged = N; sinalizadas = soma das Bernoulli; ocorrências = linhas de blockages.csv (861)
+binomial_n60: 2000 execuções completas; Approved+Flagged = N; sinalizadas = soma das Bernoulli; ocorrências = linhas de blockages.csv (8173)
+scenario_exponential_arrivals: 300 execuções completas; Approved+Flagged = N; sinalizadas = soma das Bernoulli; ocorrências = linhas de blockages.csv (1281)
+scenario_no_blockages: 300 execuções completas; Approved+Flagged = N; sinalizadas = soma das Bernoulli; ocorrências = linhas de blockages.csv (0)
+
+CELL 10
+
+CELL 12
+notebook_cell_1:28: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+
+CELL 14
+a=6, c=9, b=13:  E[T]=(a+b+c)/3=9.3333 s   Var(T)=(a²+b²+c²-ab-ac-bc)/18=2.0556 s²
+Área do histograma = 1.000000
+Kolmogorov–Smirnov: D = 0.0050, p-valor = 0.906
+
+CELL 16
+λ=0.12500 s⁻¹:  E[T]=1/λ=8.0000 s   Var(T)=1/λ²=64.0000 s²
+Área do histograma = 1.000000
+Kolmogorov–Smirnov: D = 0.0081, p-valor = 0.391
+
+CELL 18
+
+CELL 20
+α=-3.2500, β=3.5000, Z=Φ(β)-Φ(α)=0.99919035
+E[W] truncada = 18.004629 kg (μ = 18)   Var(W) truncada = 15.845473 kg² (σ² = 16)
+mínimo observado 5.325 kg, máximo 31.835 kg (todos em [L, H])
+Massa removida pela truncagem: 1 - Z = 0.00081; por isso a normal original quase coincide com a truncada neste perfil.
+notebook_cell_1:28: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+Área do histograma = 1.000000
+Kolmogorov–Smirnov: D = 0.0068, p-valor = 0.602
+
+CELL 22
+2000 execuções; N=60, p=0.08:  E[N_S]=np=4.8000   Var(N_S)=np(1-p)=4.4160
+Qui-quadrado (células com esperado ≥ 5): X² = 21.95, gl = 12, p-valor = 0.038
+Execução exemplo (seed 42): N_S = 4 — apenas UMA observação da Binomial(60, 0,08).
+
+CELL 24
+duração mínima das execuções = 330.6 s (≥ 240 s)
+T=120 s: 4000 janelas, λT = 1.0000, média = 0.9818, variância = 1.0037
+T=60 s: 8000 janelas, λT = 0.5000, média = 0.4909, variância = 0.4960
+Qui-quadrado (células com esperado ≥ 5): X² = 4.28, gl = 5, p-valor = 0.510
+
+CELL 25
+
+CELL 27
+
+CELL 29
+
+CELL 30
+|z| < 3 em todas as linhas: True
+
+CELL 32
+notebook_cell_1:28: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+Comprimento médio da fila (média temporal) = 11.36; máximo = 24
+
+CELL 33
+
+CELL 35
+Médias por execução; EP = erro-padrão da média entre execuções. Estes conjuntos históricos usam seeds diferentes; a comparação emparelhada aparece abaixo.
+notebook_cell_1:28: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+
+CELL 37
+                       diferença (esquerda − direita)  ... IC95 superior
+0                                     base − no_block  ...        0.9159
+1                                     base − no_block  ...        1.8366
+2                                     base − no_block  ...        1.9263
+3                                     base − no_block  ...       33.0844
+4                    low_demand − low_demand_no_block  ...        0.7022
+5                    low_demand − low_demand_no_block  ...        1.6120
+6                    low_demand − low_demand_no_block  ...        2.0284
+7                    low_demand − low_demand_no_block  ...       41.3428
+8           low_demand_frequent − low_demand_no_block  ...        3.8584
+9           low_demand_frequent − low_demand_no_block  ...       10.2702
+10          low_demand_frequent − low_demand_no_block  ...       11.5191
+11          low_demand_frequent − low_demand_no_block  ...      209.3707
+12     service4_constant − service4_constant_no_block  ...        0.9329
+13     service4_constant − service4_constant_no_block  ...        1.8716
+14     service4_constant − service4_constant_no_block  ...        2.3136
+15     service4_constant − service4_constant_no_block  ...       21.5136
+16  service4_exponential − service4_exponential_no...  ...        0.8842
+17  service4_exponential − service4_exponential_no...  ...        1.8376
+18  service4_exponential − service4_exponential_no...  ...        1.9717
+19  service4_exponential − service4_exponential_no...  ...       22.0608
+
+[20 rows x 7 columns]
+IC 95% t de Student para a média das diferenças por seed; intervalos individuais, sem correção de multiplicidade.
+
+PASS: 21 code cells; no exceptions.

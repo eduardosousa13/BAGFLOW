@@ -24,3 +24,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s validation -p 'test_re
 Para repetir a suite Python/notebook, instalar `validation/requirements-optional.txt` num ambiente isolado. A passagem atual aprovou **150 testes EditMode + 11 PlayMode**, **27 testes Python** e **21 células do notebook** sem erros. Foram revistas capturas da UI e parâmetros avançados em 1920×1080 e 1366×768. Ver o [relatório de implementação](docs/IMPLEMENTACAO_2026-12-15.md). Windows/projetor físico não foram verificados; os dados históricos permanecem preservados.
 
 O simulador pode continuar em segundo plano; usar o botão **Pausar** para o suspender.
+
+Estado da revisão de 16/12, correções de portabilidade, publicação e apresentação: [correções finais](docs/CORRECOES_FINAIS_2026-12-16.md). Os resultados Unity acima pertencem ao ensaio de 15/12; não representam uma nova passagem no Editor.

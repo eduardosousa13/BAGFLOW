@@ -29,9 +29,9 @@ O repositório contém o simulador integrado. Os critérios abaixo continuam com
 - [x] Seeds de teste reproduzem eventos; adicionar limites de segurança para configuração inválida/estagnação.
 
 ## M4 UI
-- [ ] Implementar as interfaces de `UNITY_HANDOFF.md`; produzir prefabs que M1 possa arrastar para `MainSimulation.unity`.
+- [x] Implementar as interfaces de `UNITY_HANDOFF.md`; produzir prefabs que M1 possa arrastar para `MainSimulation.unity`.
 - [ ] Não editar cena principal; demonstrar estados com snapshots fictícios na cena `VisualSandbox.unity`.
-- [ ] Visível: entrada, tapete, FIFO, scanner, aprovado/sinalizado; painel de métricas; pausa, reset, velocidade e exportar.
+- [x] Visível: entrada, tapete, FIFO, scanner, aprovado/sinalizado; painel de métricas; pausa, reset, velocidade e exportar.
 
 ## M5 Validação
 - [x] Exportar `bags.csv`, `events.csv`, `config.json` com cabeçalhos e tipos especificados.
@@ -40,9 +40,11 @@ O repositório contém o simulador integrado. Os critérios abaixo continuam com
 
 ## M1 Integração e fecho
 - [ ] `main` compila; cena corre N malas e mostra 2 saídas; 1/5/10/20x e seed constante não alteram a lógica.
-- [ ] Exports coerentes com contagens do dashboard e sem eventos duplicados.
-- [ ] Há evidência dos cinco modelos, histogramas, limitações e mini-relatório/roteiro.
-- [ ] Testar reinício, pausa, bloqueios em série, chegada constante e exponencial, erro de configuração e conclusão.
+- [x] Exports coerentes com contagens do dashboard e sem eventos duplicados.
+- [x] Há evidência dos cinco modelos, histogramas, limitações e mini-relatório/roteiro.
+- [x] Testar reinício, pausa, bloqueios em série, chegada constante e exponencial, erro de configuração e conclusão.
+
+As marcações funcionais M4/M1 acima remetem à [passagem de 15/12](IMPLEMENTACAO_2026-12-15.md), na branch ensaiada. Não certificam a `main`, o ambiente dos colegas ou uma nova execução do Editor. As caixas de processo sem evidência permanecem abertas; a separação de responsabilidades M4/M1 é uma regra de trabalho, não um teste funcional por concluir. Estado da revisão posterior: [correções finais](CORRECOES_FINAIS_2026-12-16.md).
 
 ## Fecho das correções atuais
 

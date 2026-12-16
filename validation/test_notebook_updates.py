@@ -8,13 +8,13 @@ HERE = Path(__file__).parent
 
 class NotebookSourceTests(unittest.TestCase):
     def test_all_generated_cells_compile(self):
-        notebook = json.loads((HERE / 'BAGFLOW_validation.ipynb').read_text())
+        notebook = json.loads((HERE / 'BAGFLOW_validation.ipynb').read_text(encoding='utf-8'))
         for index, cell in enumerate(notebook['cells']):
             if cell['cell_type'] == 'code':
                 compile(''.join(cell['source']), f'cell {index}', 'exec')
 
     def test_historical_result_and_reference_provenance_retained(self):
-        notebook = json.loads((HERE / 'BAGFLOW_validation.ipynb').read_text())
+        notebook = json.loads((HERE / 'BAGFLOW_validation.ipynb').read_text(encoding='utf-8'))
         text = '\n'.join(''.join(c['source']) for c in notebook['cells'])
         self.assertIn('p=0,038', text)
         self.assertIn('Python de referência', text)
